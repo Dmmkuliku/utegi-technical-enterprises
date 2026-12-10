@@ -1,0 +1,59 @@
+import type { Metadata, Viewport } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
+import { PreferencesProvider } from "@/components/PreferencesProvider";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#050f26" },
+  ],
+};
+
+export const metadata: Metadata = {
+  title: {
+    default:
+      "Utegi Technical Enterprises (T) Ltd | Freight Forwarding, Customs & Engineering",
+    template: "%s | Utegi Technical Enterprises (T) Ltd",
+  },
+  description:
+    "Established in 1987 in Dar es Salaam, Tanzania. TAFFA & FIATA registered freight forwarding, electronic TRA & TPA customs clearance, port warehousing, and engineering services.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${inter.variable} ${plusJakarta.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-screen flex flex-col bg-white dark:bg-[#061024] text-slate-900 dark:text-slate-100 text-base">
+        <PreferencesProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </PreferencesProvider>
+      </body>
+    </html>
+  );
+}
