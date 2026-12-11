@@ -452,9 +452,15 @@ export const HISTORY_MILESTONES = [
       "Connected online with Tanzania Revenue Authority and Tanzania Ports Authority for electronic customs lodging, online tax assessment & payment, and online cargo tracking.",
   },
   {
+    year: "International",
+    title: "Evolution to UTEGI TECHNICAL ENTERPRISES(INT) LTD",
+    description:
+      "Originally operating in Tanzania as Utegi Technical Enterprises(T) Ltd, the company expanded its reach beyond national borders and adopted the name UTEGI TECHNICAL ENTERPRISES(INT) LTD to reflect its international operations.",
+  },
+  {
     year: "Today",
     title: "35+ Professionals & Unlimited Transit Bond",
     description:
-      "Over 35 dedicated professionals working 24/7 with a port area warehouse and an unlimited transit bond to handle cargo of any volume and tax value across Tanzania.",
+      "Over 35 dedicated professionals working 24/7 with a port area warehouse and an unlimited transit bond to handle cargo of any volume and tax value across Tanzania and international corridors.",
   },
 ];

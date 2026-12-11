@@ -70,11 +70,14 @@ export default function AboutPage() {
                 Why Our Clients Love Working With Us
               </h2>
               <p className="text-slate-600 leading-relaxed">
-                We are a private Tanzanian company specializing in engineering,
-                logistics, and transport for both local and transit cargo across East
-                and Central Africa. We deliver a comprehensive range of overland, sea,
-                and air freight solutions backed by contract warehousing and expert
-                customs clearance.
+                Founded in Tanzania as Utegi Technical Enterprises(T) Ltd, the
+                company grew from serving domestic operations to handling cross
+                border and global logistics. Today it operates internationally as{" "}
+                <strong className="text-navy-900">
+                  UTEGI TECHNICAL ENTERPRISES(INT) LTD
+                </strong>
+                , delivering overland, sea, and air freight solutions backed by
+                contract warehousing, engineering, and expert customs clearance.
               </p>
               <p className="text-slate-600 leading-relaxed">
                 Connected directly online with the{" "}
