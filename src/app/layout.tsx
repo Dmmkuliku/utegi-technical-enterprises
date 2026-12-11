@@ -47,6 +47,10 @@ export default function RootLayout({
       className={`${inter.variable} ${plusJakarta.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preconnect" href="https://images.unsplash.com" />
+        <link rel="dns-prefetch" href="https://images.unsplash.com" />
+      </head>
       <body className="min-h-screen flex flex-col bg-white dark:bg-[#061024] text-slate-900 dark:text-slate-100 text-base">
         <PreferencesProvider>
           <Header />

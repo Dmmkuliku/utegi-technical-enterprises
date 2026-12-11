@@ -147,7 +147,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     iconName: "Ship",
     image:
-      "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=760&q=75&fm=webp",
   },
   {
     slug: "logistics-solutions",
@@ -168,7 +168,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     iconName: "Truck",
     image:
-      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=760&q=75&fm=webp",
   },
   {
     slug: "customs-brokerage",
@@ -190,7 +190,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     iconName: "FileCheck",
     image:
-      "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=760&q=75&fm=webp",
     documentRequirements: {
       importDocs: [
         "Original Invoice",
@@ -228,7 +228,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     iconName: "Warehouse",
     image:
-      "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=760&q=75&fm=webp",
   },
   {
     slug: "engineering-services",
@@ -250,7 +250,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     iconName: "Wrench",
     image:
-      "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=760&q=75&fm=webp",
   },
   {
     slug: "consultancy-services",
@@ -271,7 +271,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     iconName: "Briefcase",
     image:
-      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=760&q=75&fm=webp",
   },
   {
     slug: "conflict-solutions",
@@ -291,7 +291,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     iconName: "Scale",
     image:
-      "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=760&q=75&fm=webp",
   },
 ];
 
@@ -305,7 +305,7 @@ export const INDUSTRIES: IndustryItem[] = [
     clients: ["Bank of Tanzania", "TANESCO"],
     iconName: "Landmark",
     image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=760&q=75&fm=webp",
   },
   {
     id: "aviation-aerospace",
@@ -316,7 +316,7 @@ export const INDUSTRIES: IndustryItem[] = [
     clients: ["Tanzania Civil Aviation Authority (TCAA)"],
     iconName: "Plane",
     image:
-      "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=760&q=75&fm=webp",
   },
   {
     id: "healthcare-pharmaceuticals",
@@ -327,7 +327,7 @@ export const INDUSTRIES: IndustryItem[] = [
     clients: ["HolleyPharm (T) Ltd"],
     iconName: "HeartPulse",
     image:
-      "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=760&q=75&fm=webp",
   },
   {
     id: "consumer-goods",
@@ -349,7 +349,7 @@ export const INDUSTRIES: IndustryItem[] = [
     ],
     iconName: "Package",
     image:
-      "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=760&q=75&fm=webp",
   },
   {
     id: "textile",
@@ -360,7 +360,7 @@ export const INDUSTRIES: IndustryItem[] = [
     clients: ["NIDA Textile Mills Ltd"],
     iconName: "Layers",
     image:
-      "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=760&q=75&fm=webp",
   },
 ];
 

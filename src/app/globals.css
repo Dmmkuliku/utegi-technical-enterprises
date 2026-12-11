@@ -88,7 +88,8 @@ h1, h2, h3, h4, .font-display {
 .animate-marquee-left {
   display: flex;
   width: max-content;
-  animation: marqueeLeft 28s linear infinite;
+  will-change: transform;
+  animation: marqueeLeft 24s linear infinite;
 }
 
 .animate-marquee-left:hover {

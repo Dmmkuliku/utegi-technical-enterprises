@@ -35,9 +35,9 @@ export function FadeIn({
   children,
   className = "",
   delay = 0,
-  duration = 0.55,
+  duration = 0.28,
   direction = "up",
-  distance = 22,
+  distance = 12,
 }: FadeInProps) {
   const offset = {
     up: { y: distance, x: 0 },
@@ -51,7 +51,7 @@ export function FadeIn({
     <motion.div
       initial={{ opacity: 0, ...offset }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{ duration, delay, ease: EXECUTIVE_EASE }}
       className={className}
     >
@@ -69,13 +69,13 @@ interface StaggerProps {
 export function StaggerContainer({
   children,
   className = "",
-  staggerDelay = 0.07,
+  staggerDelay = 0.03,
 }: StaggerProps) {
   return (
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 0.05 }}
       variants={{
         hidden: {},
         visible: {
@@ -101,11 +101,11 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 20 },
+        hidden: { opacity: 0, y: 10 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.5, ease: EXECUTIVE_EASE },
+          transition: { duration: 0.25, ease: EXECUTIVE_EASE },
         },
       }}
       className={className}
@@ -123,12 +123,10 @@ export function HoverLift({
   className?: string;
 }) {
   return (
-    <motion.div
-      whileHover={{ y: -5, transition: { type: "spring", stiffness: 360, damping: 24 } }}
-      whileTap={{ scale: 0.99 }}
-      className={className}
+    <div
+      className={`transition-transform duration-200 ease-out hover:-translate-y-1 active:scale-[0.99] ${className}`}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

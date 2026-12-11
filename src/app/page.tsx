@@ -40,10 +40,10 @@ export default function HomePage() {
       {/* 1. BRIEF, HIGH-IMPACT VISUAL HERO */}
       <section className="relative overflow-hidden bg-navy-950 text-white">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-40 animate-slow-zoom"
+          className="absolute inset-0 bg-cover bg-center opacity-40"
           style={{
             backgroundImage:
-              "url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=2000&q=85')",
+              "url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1280&q=75&fm=webp')",
           }}
           aria-hidden="true"
         />
@@ -54,60 +54,50 @@ export default function HomePage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-24 lg:py-28">
           <div className="max-w-3xl space-y-6">
-            <FadeIn delay={0.04} distance={12}>
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs sm:text-sm font-medium tracking-wide text-slate-100 ring-1 ring-white/15 backdrop-blur-sm">
-                <span className="h-2 w-2 rounded-full bg-brand-orange" />
-                {tHero.badge}
-              </div>
-            </FadeIn>
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs sm:text-sm font-medium tracking-wide text-slate-100 ring-1 ring-white/15 backdrop-blur-sm">
+              <span className="h-2 w-2 rounded-full bg-brand-orange" />
+              {tHero.badge}
+            </div>
 
-            <FadeIn delay={0.1} distance={16}>
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.18] text-white">
-                {tHero.titleStart}
-                <span className="text-brand-orange">{tHero.titleHighlight}</span>
-              </h1>
-            </FadeIn>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.18] text-white">
+              {tHero.titleStart}
+              <span className="text-brand-orange">{tHero.titleHighlight}</span>
+            </h1>
 
-            <FadeIn delay={0.16} distance={14}>
-              <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
-                {tHero.subtitle}
-              </p>
-            </FadeIn>
+            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+              {tHero.subtitle}
+            </p>
 
-            <FadeIn delay={0.22} distance={12}>
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                <Link
-                  href="/contact#quote"
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-brand-orange px-7 text-base font-semibold text-white shadow-lg shadow-brand-orange/30 hover:bg-brand-orange-dark hover:-translate-y-0.5 transition-all"
-                >
-                  {tHero.ctaQuote}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/services"
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-white/10 px-7 text-base font-semibold text-white ring-1 ring-white/25 hover:bg-white/15 hover:-translate-y-0.5 transition-all backdrop-blur-sm"
-                >
-                  {tHero.ctaServices}
-                </Link>
-              </div>
-            </FadeIn>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+              <Link
+                href="/contact#quote"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-brand-orange px-7 text-base font-semibold text-white shadow-lg shadow-brand-orange/30 hover:bg-brand-orange-dark hover:-translate-y-0.5 transition-all"
+              >
+                {tHero.ctaQuote}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-white/10 px-7 text-base font-semibold text-white ring-1 ring-white/25 hover:bg-white/15 hover:-translate-y-0.5 transition-all backdrop-blur-sm"
+              >
+                {tHero.ctaServices}
+              </Link>
+            </div>
 
-            <FadeIn delay={0.28} distance={10}>
-              <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm text-slate-200">
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                  {tHero.pillClearance}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                  {tHero.pillBond}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                  {tHero.pillWarehouse}
-                </span>
-              </div>
-            </FadeIn>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm text-slate-200">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                {tHero.pillClearance}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                {tHero.pillBond}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                {tHero.pillWarehouse}
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -170,6 +160,7 @@ export default function HomePage() {
                           src={service.image}
                           alt={service.title}
                           loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/20 to-transparent" />
@@ -247,6 +238,7 @@ export default function HomePage() {
                       src={logo}
                       alt={name}
                       loading="lazy"
+                      decoding="async"
                       className="max-h-14 sm:max-h-16 max-w-full w-auto object-contain"
                     />
                   </div>
