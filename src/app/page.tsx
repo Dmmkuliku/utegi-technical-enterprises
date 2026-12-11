@@ -2,11 +2,24 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  BatteryCharging,
+  Building2,
+  CheckCircle2,
+  HeartPulse,
+  Landmark,
+  Layers,
+  Mountain,
+  Plane,
+  PlugZap,
+  ShieldCheck,
+  TrainFront,
+  Zap,
+} from "lucide-react";
 import {
   KEY_METRICS,
   SERVICES,
-  FEATURED_CLIENTS,
 } from "@/data/company";
 import { UI_TEXT } from "@/data/translations";
 import { usePreferences } from "@/components/PreferencesProvider";
@@ -18,6 +31,19 @@ import {
   StaggerItem,
   HoverLift,
 } from "@/components/MotionPrimitives";
+
+const TRUSTED_CLIENT_ICONS = [
+  { name: "Bank of Tanzania", Icon: Landmark },
+  { name: "TANESCO", Icon: Zap },
+  { name: "Tanzania Civil Aviation Authority (TCAA)", Icon: Plane },
+  { name: "China Railway Engineering Company", Icon: TrainFront },
+  { name: "HolleyPharm (T) Ltd", Icon: HeartPulse },
+  { name: "NIDA Textile Mills Ltd", Icon: Layers },
+  { name: "Chloride Exide", Icon: BatteryCharging },
+  { name: "Congo Loyal Will Mining SPRL", Icon: Mountain },
+  { name: "China Yong Tan Electric (T) LTD", Icon: PlugZap },
+  { name: "Cosmos Properties Limited", Icon: Building2 },
+];
 
 export default function HomePage() {
   const { lang } = usePreferences();
@@ -215,20 +241,30 @@ export default function HomePage() {
             </div>
           </FadeIn>
 
-          <StaggerContainer
-            staggerDelay={0.04}
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"
-          >
-            {FEATURED_CLIENTS.map((client) => (
-              <StaggerItem key={client}>
-                <HoverLift className="h-full">
-                  <div className="flex h-full items-center justify-center rounded-xl bg-slate-50 dark:bg-navy-900/70 px-4 py-4 text-center text-sm font-semibold text-navy-900 dark:text-slate-100 ring-1 ring-slate-200/80 dark:ring-white/10 hover:bg-white dark:hover:bg-navy-800 hover:shadow-md transition-all">
-                    {client}
+          <div className="relative overflow-hidden py-2">
+            <div
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-24 bg-gradient-to-r from-white dark:from-[#061024] to-transparent"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-24 bg-gradient-to-l from-white dark:from-[#061024] to-transparent"
+              aria-hidden="true"
+            />
+            <div className="animate-marquee-left gap-4 sm:gap-6">
+              {[...TRUSTED_CLIENT_ICONS, ...TRUSTED_CLIENT_ICONS].map(
+                ({ name, Icon }, idx) => (
+                  <div
+                    key={`${name}-${idx}`}
+                    title={name}
+                    aria-label={name}
+                    className="flex h-20 w-24 sm:h-24 sm:w-28 shrink-0 items-center justify-center rounded-2xl bg-slate-50 dark:bg-navy-900/70 text-navy-900 dark:text-slate-100 ring-1 ring-slate-200/80 dark:ring-white/10 hover:text-brand-orange hover:ring-brand-orange/50 hover:bg-white dark:hover:bg-navy-800 hover:shadow-md transition-all"
+                  >
+                    <Icon className="h-8 w-8 sm:h-9 sm:w-9" strokeWidth={1.75} />
                   </div>
-                </HoverLift>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+                )
+              )}
+            </div>
+          </div>
         </div>
       </section>
 
