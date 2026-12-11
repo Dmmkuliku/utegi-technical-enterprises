@@ -23,11 +23,11 @@ import {
 } from "@/components/MotionPrimitives";
 
 const TRUSTED_CLIENT_LOGOS = [
-  { name: "Bank of Tanzania", logo: "/images/clients/bot.png" },
-  { name: "Tanzania Civil Aviation Authority (TCAA)", logo: "/images/clients/tcaa.png" },
-  { name: "Tanzania Revenue Authority (TRA)", logo: "/images/clients/tra.png" },
-  { name: "Tanzania Ports Authority (TPA)", logo: "/images/clients/tpa.png" },
-  { name: "Chloride Exide", logo: "/images/clients/chloride-exide.png" },
+  { name: "Bank of Tanzania", logo: "/images/clients/bot.png", bgClass: "bg-white" },
+  { name: "Tanzania Civil Aviation Authority (TCAA)", logo: "/images/clients/tcaa.png", bgClass: "bg-[#0B2D5C]" },
+  { name: "Tanzania Revenue Authority (TRA)", logo: "/images/clients/tra.png", bgClass: "bg-white" },
+  { name: "Tanzania Ports Authority (TPA)", logo: "/images/clients/tpa.png", bgClass: "bg-white" },
+  { name: "Chloride Exide", logo: "/images/clients/chloride-exide.png", bgClass: "bg-white" },
 ];
 
 export default function HomePage() {
@@ -237,17 +237,17 @@ export default function HomePage() {
             />
             <div className="animate-marquee-left gap-5 sm:gap-7">
               {[...TRUSTED_CLIENT_LOGOS, ...TRUSTED_CLIENT_LOGOS].map(
-                ({ name, logo }, idx) => (
+                ({ name, logo, bgClass }, idx) => (
                   <div
                     key={`${name}-${idx}`}
                     title={name}
-                    className="flex h-20 w-36 sm:h-24 sm:w-44 shrink-0 items-center justify-center rounded-2xl bg-white p-4 ring-1 ring-slate-200/80 dark:ring-white/15 shadow-sm hover:ring-brand-orange/50 hover:shadow-md transition-all"
+                    className={`flex h-20 w-40 sm:h-24 sm:w-48 shrink-0 items-center justify-center rounded-2xl ${bgClass} p-3.5 ring-1 ring-slate-200/80 dark:ring-white/15 shadow-sm hover:ring-brand-orange/50 hover:shadow-md transition-all`}
                   >
                     <img
                       src={logo}
                       alt={name}
                       loading="lazy"
-                      className="max-h-12 sm:max-h-14 max-w-full w-auto object-contain"
+                      className="max-h-14 sm:max-h-16 max-w-full w-auto object-contain"
                     />
                   </div>
                 )
