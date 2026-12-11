@@ -95,8 +95,8 @@ export const UI_TEXT: Record<
       search: "Search",
     },
     hero: {
-      badge: "Est. 1987 • Dar es Salaam • TAFFA & FIATA",
-      titleStart: "Smart Freight, Customs & Engineering Across ",
+      badge: "Est. 1987 | Dar es Salaam | TAFFA & FIATA",
+      titleStart: "Freight Forwarding, Customs & Engineering Across ",
       titleHighlight: "East & Central Africa",
       subtitle:
         "Utegi Technical Enterprises (T) Ltd combines online TRA & TPA customs clearance, an unlimited Tanzania transit bond, and direct Dar es Salaam port access to move your cargo without delays.",
@@ -104,7 +104,7 @@ export const UI_TEXT: Record<
       ctaServices: "Explore Services",
       pillClearance: "2 to 3 Day Target Clearance",
       pillBond: "Unlimited Transit Bond",
-      pillWarehouse: "On-Port Warehouse",
+      pillWarehouse: "Port Area Warehouse",
     },
     desk: {
       eyebrow: "24/7 Operations Desk",
@@ -180,7 +180,7 @@ export const UI_TEXT: Record<
       search: "Tafuta",
     },
     hero: {
-      badge: "Ilianzishwa 1987 • Dar es Salaam • TAFFA & FIATA",
+      badge: "Ilianzishwa 1987 | Dar es Salaam | TAFFA & FIATA",
       titleStart: "Usafirishaji Mizigo, Forodha na Uhandisi Katika ",
       titleHighlight: "Afrika Mashariki na Kati",
       subtitle:

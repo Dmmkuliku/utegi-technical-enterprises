@@ -102,7 +102,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. WHY CHOOSE UTEGI — 4 CLEAR METRICS */}
+      {/* 2. WHY CHOOSE UTEGI: 4 CLEAR METRICS */}
       <section className="border-b border-slate-200 dark:border-white/10 bg-white dark:bg-[#061024] transition-colors">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
           <StaggerContainer className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">

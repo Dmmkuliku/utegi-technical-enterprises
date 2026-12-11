@@ -37,7 +37,7 @@ export function QuoteForm({
   };
 
   const mailtoHref = `mailto:${COMPANY_INFO.contact.email}?subject=${encodeURIComponent(
-    `Quote Inquiry: ${formData.service} - ${formData.company || formData.fullName}`
+    `Quote Inquiry: ${formData.service} (${formData.company || formData.fullName})`
   )}&body=${encodeURIComponent(
     `Name: ${formData.fullName}\nCompany: ${formData.company}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nService: ${formData.service}\nMode: ${formData.transportMode}\nOrigin / Destination: ${formData.route}\n\nDetails:\n${formData.message}`
   )}`;
