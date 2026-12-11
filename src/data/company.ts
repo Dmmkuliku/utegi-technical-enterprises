@@ -132,18 +132,18 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Freight Forwarding",
     tagline: "Air, Ocean & Road Freight Forwarding with Direct Port Access",
     summary:
-      "Clearing and forwarding across air, ocean, and road with direct port territory access, next-day shipping document delivery, and continuous cargo tracking.",
+      "Clearing and forwarding across air, ocean, and road with direct port territory access, next day shipping document delivery, and continuous cargo tracking.",
     description: [
       "We provide Clearing and Forwarding Services with professionalism, honesty, integrity, competitive charges and speedy feedback with constant communication supported by the latest technology and equipment.",
-      "Covering Air Freight Forwarding, Ocean Freight Forwarding, and Road Freight Forwarding, we handle documentation, customs clearance, and all paperwork associated with inbound and outbound (import/export) cargo prior to close-out of the scheduled flight or vessel.",
-      "All shipping documents are delivered to your office on the subsequent day of shipment finalization. Through a direct agreement on port freight forwarding, we have full access to port services and operate directly on the territory of the port, reducing delivery time across container handling, storage, re-packing, and worldwide container transportation.",
+      "Covering Air Freight Forwarding, Ocean Freight Forwarding, and Road Freight Forwarding, we handle documentation, customs clearance, and all paperwork associated with inbound and outbound (import/export) cargo prior to departure of the scheduled flight or vessel.",
+      "All shipping documents are delivered to your office on the subsequent day of shipment finalization. Through a direct agreement on port freight forwarding, we have full access to port services and operate directly on the territory of the port, reducing delivery time across container handling, storage, repacking, and worldwide container transportation.",
     ],
     highlights: [
       "Air Freight, Ocean Freight, and Road Freight Forwarding",
       "Direct agreement on port freight forwarding with direct port territory access",
       "Shipping documents delivered to your office on the subsequent day after finalization",
-      "Storage and re-packing of container cargo for import, export, and transit",
-      "Complete documentation prepared prior to scheduled flight or vessel close-out",
+      "Storage and repacking of container cargo for import, export, and transit",
+      "Complete documentation prepared prior to scheduled flight or vessel departure",
     ],
     iconName: "Ship",
     image:
@@ -258,9 +258,9 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Consultancy Services",
     tagline: "Export, Import, Excise, Customs & Business Advisory",
     summary:
-      "One-stop consultancy for export, import, excise, customs procedures, enterprise risk management, sustainability, and merger & acquisition guidance.",
+      "Complete consultancy for export, import, excise, customs procedures, enterprise risk management, sustainability, and merger & acquisition guidance.",
     description: [
-      "Consultancy is a core part of our domain of services. We offer a one-stop solution to all your queries and needs related to export, import, excise, customs benefits, and overall procedures, backed by consolidated knowledge, specialization, and years of proven past performance.",
+      "Consultancy is a core part of our domain of services. We offer a complete solution to all your queries and needs related to export, import, excise, customs benefits, and overall procedures, backed by consolidated knowledge, specialization, and years of proven past performance.",
       "In addition to logistics and transportation advisory, our industry specialists deliver business advisory services including merger and acquisition guidance, sustainability, and enterprise risk management, supported by our global network of professionals.",
     ],
     highlights: [
@@ -287,7 +287,7 @@ export const SERVICES: ServiceItem[] = [
     highlights: [
       "Experienced specialists resolving complex logistics problems",
       "Functional and geographic resources backed by a global network",
-      "Objective, high-integrity advisory and problem resolution",
+      "Objective, trusted advisory and problem resolution",
     ],
     iconName: "Scale",
     image:
@@ -321,9 +321,9 @@ export const INDUSTRIES: IndustryItem[] = [
   {
     id: "healthcare-pharmaceuticals",
     name: "Healthcare & Pharmaceuticals",
-    tagline: "Value-Added Services for Healthcare Clients",
+    tagline: "Dedicated Services for Healthcare Clients",
     description:
-      "We offer value-added logistics and customs clearance services tailored to our Healthcare & Pharmaceuticals clients.",
+      "We offer dedicated logistics and customs clearance services tailored to our Healthcare & Pharmaceuticals clients.",
     clients: ["HolleyPharm (T) Ltd"],
     iconName: "HeartPulse",
     image:
@@ -332,9 +332,9 @@ export const INDUSTRIES: IndustryItem[] = [
   {
     id: "consumer-goods",
     name: "Consumer Goods",
-    tagline: "Reliable & Cost-Effective Commercial Delivery",
+    tagline: "Reliable & Affordable Commercial Delivery",
     description:
-      "As a provider of reliable logistics and transportation, we provide cost-effective delivery of goods to commercial, industrial, engineering, and mining customers.",
+      "As a provider of reliable logistics and transportation, we provide affordable delivery of goods to commercial, industrial, engineering, and mining customers.",
     clients: [
       "China Railway Engineering Company",
       "Cosmos Properties Limited",
@@ -405,7 +405,7 @@ export const LEADERSHIP_TEAM: TeamMember[] = [
     name: "Ms. Janeth Igogo-Nyagilo",
     role: "Group Legal Counsel",
     credentials: "LL.M. (Maritime Law) • Advocate of the High Court of Tanzania",
-    bio: "Janeth is an Advocate of the High Court of Tanzania and holds a Master of Laws specialized in Maritime Law. Appointed Group Legal Counsel for her management-level experience in both Maritime and Surface Transport Logistics, she helps clients understand the maritime law and legal issues applicable to their shipments.",
+    bio: "Janeth is an Advocate of the High Court of Tanzania and holds a Master of Laws specialized in Maritime Law. Appointed Group Legal Counsel for her senior management experience in both Maritime and Surface Transport Logistics, she helps clients understand the maritime law and legal issues applicable to their shipments.",
     specialties: [
       "Maritime Law",
       "Maritime & Surface Transport Management",
@@ -455,6 +455,6 @@ export const HISTORY_MILESTONES = [
     year: "Today",
     title: "35+ Professionals & Unlimited Transit Bond",
     description:
-      "Over 35 dedicated professionals working 24/7 with a port-area warehouse and an unlimited transit bond to handle cargo of any volume and tax value across Tanzania.",
+      "Over 35 dedicated professionals working 24/7 with a port area warehouse and an unlimited transit bond to handle cargo of any volume and tax value across Tanzania.",
   },
 ];
