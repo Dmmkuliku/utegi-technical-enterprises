@@ -17,7 +17,7 @@ export function Logo({ variant = "dark", className = "" }: LogoProps) {
       {/* Exact original Utegi Technical Enterprises (T) Ltd logo */}
       <img
         src="/images/utegi-logo.jpg"
-        alt="Utegi Technical Enterprises (T) Ltd — Engineers, Clearing & Forwarding Agents, Import & Export"
+        alt="Utegi Technical Enterprises (T) Ltd, Engineers, Clearing & Forwarding Agents, Import & Export"
         className="h-11 sm:h-12 w-auto object-contain"
       />
     </div>

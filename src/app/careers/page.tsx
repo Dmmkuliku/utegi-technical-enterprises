@@ -94,7 +94,7 @@ export default function CareersPage() {
                   Current Vacancies Status
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">
-                  No Open Positions Right Now — Speculative CVs Welcome
+                  No Open Positions Right Now (Speculative CVs Welcome)
                 </h2>
                 <p className="text-base text-slate-600 leading-relaxed">
                   We currently have no open positions. However, we are always glad to

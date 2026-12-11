@@ -40,7 +40,7 @@ export default function ServicesPage() {
             </h1>
             <p className="text-[15px] sm:text-lg text-slate-300 leading-relaxed">
               Clear, end-to-end cargo and technical services across East &amp; Central
-              Africa—backed by online TRA &amp; TPA clearance and direct port access.
+              Africa, backed by online TRA &amp; TPA clearance and direct port access.
             </p>
           </div>
         </div>

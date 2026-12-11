@@ -102,7 +102,7 @@ export const UI_TEXT: Record<
         "Utegi Technical Enterprises (T) Ltd combines online TRA & TPA customs clearance, an unlimited Tanzania transit bond, and direct Dar es Salaam port access to move your cargo without delays.",
       ctaQuote: "Get a Freight Quote",
       ctaServices: "Explore Services",
-      pillClearance: "2–3 Day Target Clearance",
+      pillClearance: "2 to 3 Day Target Clearance",
       pillBond: "Unlimited Transit Bond",
       pillWarehouse: "On-Port Warehouse",
     },
@@ -148,7 +148,7 @@ export const UI_TEXT: Record<
       eyebrow: "Electronic Clearance & Compliance",
       title: "Connected Online With TRA & TPA Across East & Central Africa",
       subtitle:
-        "We lodge customs clearing documents electronically, assess and pay taxes online, and track cargo digitally—normally clearing import and export shipments within 2 to 3 days of receiving documents.",
+        "We lodge customs clearing documents electronically, assess and pay taxes online, and track cargo digitally. Import and export shipments are normally cleared within 2 to 3 days of receiving documents.",
       cardTitle: "Customs Clearance Document Checklist",
       cardSubtitle:
         "Verify the required documents before lodging your consignment",
@@ -187,7 +187,7 @@ export const UI_TEXT: Record<
         "Utegi Technical Enterprises (T) Ltd inaunganisha mifumo ya mtandaoni ya TRA na TPA, dhamana isiyo na kikomo ya mizigo ya mpito (Unlimited Transit Bond), na ufikiaji wa moja kwa moja wa Bandari ya Dar es Salaam.",
       ctaQuote: "Omba Makadirio ya Mzigo",
       ctaServices: "Angalia Huduma Zetu",
-      pillClearance: "Kutoa Mzigo Siku 2–3",
+      pillClearance: "Kutoa Mzigo Siku 2 hadi 3",
       pillBond: "Transit Bond Bila Kikomo",
       pillWarehouse: "Ghala Ndani ya Bandari",
     },
@@ -233,7 +233,7 @@ export const UI_TEXT: Record<
       eyebrow: "Forodha Mtandaoni na Uzingatiaji wa Sheria",
       title: "Tumeunganishwa Mtandaoni na TRA na TPA Afrika Mashariki na Kati",
       subtitle:
-        "Tunawasilisha nyaraka za forodha kielektroniki, kukadiria na kulipa kodi mtandaoni, na kufuatilia mizigo—tukitoa mizigo ya kuingiza na kusafirisha ndani ya siku 2 hadi 3 baada ya kupokea nyaraka.",
+        "Tunawasilisha nyaraka za forodha kielektroniki, kukadiria na kulipa kodi mtandaoni, na kufuatilia mizigo. Mizigo ya kuingiza na kusafirisha hutolewa ndani ya siku 2 hadi 3 baada ya kupokea nyaraka.",
       cardTitle: "Orodha ya Nyaraka za Forodha",
       cardSubtitle: "Hakiki nyaraka zinazohitajika kabla ya kuwasilisha mzigo wako",
       importTab: "Kuingiza (Import)",

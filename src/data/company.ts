@@ -109,7 +109,7 @@ export const KEY_METRICS = [
     sublabel: "Incorporated 2nd April 1987 (Cert. No. 13542)",
   },
   {
-    value: "2–3 Days",
+    value: "2 to 3 Days",
     label: "Customs Clearance",
     sublabel: "Import & export after receipt of documents",
   },
@@ -136,7 +136,7 @@ export const SERVICES: ServiceItem[] = [
     description: [
       "We provide Clearing and Forwarding Services with professionalism, honesty, integrity, competitive charges and speedy feedback with constant communication supported by the latest technology and equipment.",
       "Covering Air Freight Forwarding, Ocean Freight Forwarding, and Road Freight Forwarding, we handle documentation, customs clearance, and all paperwork associated with inbound and outbound (import/export) cargo prior to close-out of the scheduled flight or vessel.",
-      "All shipping documents are delivered to your office on the subsequent day of shipment finalization. Through a direct agreement on port freight forwarding, we have full access to port services and operate directly on the territory of the port—reducing delivery time across container handling, storage, re-packing, and worldwide container transportation.",
+      "All shipping documents are delivered to your office on the subsequent day of shipment finalization. Through a direct agreement on port freight forwarding, we have full access to port services and operate directly on the territory of the port, reducing delivery time across container handling, storage, re-packing, and worldwide container transportation.",
     ],
     highlights: [
       "Air Freight, Ocean Freight, and Road Freight Forwarding",
@@ -155,9 +155,9 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Logistics Solutions",
     tagline: "Air, Road, Rail & Sea Transport Across East & Central Africa",
     summary:
-      "Logistics and transport covering all modes—air, road, rail, and sea—along with warehousing, handling, planning, and regulatory compliance.",
+      "Logistics and transport covering air, road, rail, and sea, along with warehousing, handling, planning, and regulatory compliance.",
     description: [
-      "We offer logistics and transport that comprise a wide range of services covering all modes of transport—air, road, rail, and sea—as well as related services such as warehousing and handling.",
+      "We offer logistics and transport that comprise a wide range of services covering air, road, rail, and sea, as well as related services such as warehousing and handling.",
       "In addition to physical transport services, we include planning, organizational, and management services in transportation and logistics negotiation, arranging transport on your behalf in compliance with regulatory authorities to ensure safe and fast delivery to any destined place.",
     ],
     highlights: [
@@ -174,7 +174,7 @@ export const SERVICES: ServiceItem[] = [
     slug: "customs-brokerage",
     title: "Customs Brokerage",
     shortTitle: "Customs Brokerage",
-    tagline: "Online TRA & TPA Clearance Within 2–3 Days of Document Receipt",
+    tagline: "Online TRA & TPA Clearance Within 2 to 3 Days of Document Receipt",
     summary:
       "Licensed customs clearing agents connected online with TRA and TPA to handle import and export clearance by sea, air, and road while avoiding delays and demurrage.",
     description: [
@@ -183,7 +183,7 @@ export const SERVICES: ServiceItem[] = [
       "Our qualified professionals apply eligible customs notifications and exemptions to help avoid delays and heavy demurrage charges, normally clearing both import and export shipments within two to three days after receipt of documents.",
     ],
     highlights: [
-      "Normally clears import and export shipments within 2–3 days after receiving documents",
+      "Normally clears import and export shipments within 2 to 3 days after receiving documents",
       "Connected online with Tanzania Revenue Authority (TRA) & Tanzania Ports Authority (TPA)",
       "Guidance on customs notifications and exemptions to avoid demurrage",
       "Strict compliance: no offshore payments and no unofficial customs clearance",
@@ -239,7 +239,7 @@ export const SERVICES: ServiceItem[] = [
       "Engineering and design services in mechanical and electrical building systems, plumbing, fire protection, wall construction, and vehicle repair and maintenance.",
     description: [
       "Established in 1987 with engineering works at our foundation, we provide engineering and design services in the disciplines of mechanical and electrical building systems.",
-      "We are experts in plumbing, fire protection, wall construction, and vehicles repair and maintenance—with capabilities to provide complete engineering, design, and support services for any size project from concept through construction.",
+      "We are experts in plumbing, fire protection, wall construction, and vehicles repair and maintenance, with capabilities to provide complete engineering, design, and support services for any size project from concept through construction.",
     ],
     highlights: [
       "Mechanical and electrical building systems engineering & design",
@@ -260,7 +260,7 @@ export const SERVICES: ServiceItem[] = [
     summary:
       "One-stop consultancy for export, import, excise, customs procedures, enterprise risk management, sustainability, and merger & acquisition guidance.",
     description: [
-      "Consultancy is a core part of our domain of services. We offer a one-stop solution to all your queries and needs related to export, import, excise, customs benefits, and overall procedures—backed by consolidated knowledge, specialization, and years of proven past performance.",
+      "Consultancy is a core part of our domain of services. We offer a one-stop solution to all your queries and needs related to export, import, excise, customs benefits, and overall procedures, backed by consolidated knowledge, specialization, and years of proven past performance.",
       "In addition to logistics and transportation advisory, our industry specialists deliver business advisory services including merger and acquisition guidance, sustainability, and enterprise risk management, supported by our global network of professionals.",
     ],
     highlights: [
@@ -437,7 +437,7 @@ export const HISTORY_MILESTONES = [
     year: "1989",
     title: "Expanded into Logistics & Transport",
     description:
-      "Ventured into logistics and transport—specializing in clearing and forwarding of both local and transit goods serving East and Central Africa.",
+      "Ventured into logistics and transport, specializing in clearing and forwarding of both local and transit goods serving East and Central Africa.",
   },
   {
     year: "TAFFA & FIATA",
