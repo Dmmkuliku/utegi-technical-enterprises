@@ -24,11 +24,10 @@ import {
 
 const TRUSTED_CLIENT_LOGOS = [
   { name: "Bank of Tanzania", logo: "/images/clients/bot.png" },
-  { name: "TANESCO", logo: "/images/clients/tanesco.png" },
   { name: "Tanzania Civil Aviation Authority (TCAA)", logo: "/images/clients/tcaa.png" },
+  { name: "Tanzania Revenue Authority (TRA)", logo: "/images/clients/tra.png" },
+  { name: "Tanzania Ports Authority (TPA)", logo: "/images/clients/tpa.png" },
   { name: "Chloride Exide", logo: "/images/clients/chloride-exide.png" },
-  { name: "NIDA Textile Mills Ltd", logo: "/images/clients/nida.ico" },
-  { name: "FIATA", logo: "/images/clients/fiata.png" },
 ];
 
 export default function HomePage() {
