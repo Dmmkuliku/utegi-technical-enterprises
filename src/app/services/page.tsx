@@ -10,7 +10,7 @@ import { FadeIn } from "@/components/MotionPrimitives";
 export const metadata: Metadata = {
   title: "What We Do | Freight, Customs, Warehousing & Engineering Services",
   description:
-    "Explore Utegi Technical Enterprises (T) Ltd's 7 core service lines: Freight Forwarding, Logistics Solutions, Customs Brokerage, Contract Warehousing, Engineering, Consultancy, and Conflict Solutions.",
+    "Explore UTEGI TECHNICAL ENTERPRISES(INT) LTD's 7 core service lines: Freight Forwarding, Logistics Solutions, Customs Brokerage, Contract Warehousing, Engineering, Consultancy, and Conflict Solutions.",
 };
 
 export default function ServicesPage() {

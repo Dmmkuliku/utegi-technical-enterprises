@@ -20,7 +20,7 @@ import { QuoteBanner } from "@/components/QuoteBanner";
 export const metadata: Metadata = {
   title: "Who We Are | Profile, History, Quality Policy & Leadership",
   description:
-    "Established on 2nd April 1987 in Dar es Salaam, Tanzania. Learn about Utegi Technical Enterprises (T) Ltd, our unlimited transit bond, TAFFA & FIATA credentials, and executive leadership.",
+    "Established on 2nd April 1987 in Dar es Salaam, Tanzania. Learn about UTEGI TECHNICAL ENTERPRISES(INT) LTD, our unlimited transit bond, TAFFA & FIATA credentials, and executive leadership.",
 };
 
 export default function AboutPage() {
@@ -50,8 +50,8 @@ export default function AboutPage() {
             </h1>
             <p className="text-[15px] sm:text-lg text-slate-300 leading-relaxed">
               Incorporated on {COMPANY_INFO.incorporationDate} (Cert. No.{" "}
-              {COMPANY_INFO.incorporationNumber}), Utegi Technical Enterprises (T)
-              Ltd combines institutional trust with electronic TRA &amp; TPA customs
+              {COMPANY_INFO.incorporationNumber}), UTEGI TECHNICAL ENTERPRISES(INT)
+              LTD combines institutional trust with electronic TRA &amp; TPA customs
               and multimodal logistics.
             </p>
           </div>

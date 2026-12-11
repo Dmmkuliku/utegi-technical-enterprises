@@ -99,7 +99,7 @@ export const UI_TEXT: Record<
       titleStart: "Freight Forwarding, Customs & Engineering Across ",
       titleHighlight: "East & Central Africa",
       subtitle:
-        "Utegi Technical Enterprises (T) Ltd combines online TRA & TPA customs clearance, an unlimited Tanzania transit bond, and direct Dar es Salaam port access to move your cargo without delays.",
+        "UTEGI TECHNICAL ENTERPRISES(INT) LTD combines online TRA & TPA customs clearance, an unlimited Tanzania transit bond, and direct Dar es Salaam port access to move your cargo without delays.",
       ctaQuote: "Get a Freight Quote",
       ctaServices: "Explore Services",
       pillClearance: "2 to 3 Day Target Clearance",
@@ -184,7 +184,7 @@ export const UI_TEXT: Record<
       titleStart: "Usafirishaji Mizigo, Forodha na Uhandisi Katika ",
       titleHighlight: "Afrika Mashariki na Kati",
       subtitle:
-        "Utegi Technical Enterprises (T) Ltd inaunganisha mifumo ya mtandaoni ya TRA na TPA, dhamana isiyo na kikomo ya mizigo ya mpito (Unlimited Transit Bond), na ufikiaji wa moja kwa moja wa Bandari ya Dar es Salaam.",
+        "UTEGI TECHNICAL ENTERPRISES(INT) LTD inaunganisha mifumo ya mtandaoni ya TRA na TPA, dhamana isiyo na kikomo ya mizigo ya mpito (Unlimited Transit Bond), na ufikiaji wa moja kwa moja wa Bandari ya Dar es Salaam.",
       ctaQuote: "Omba Makadirio ya Mzigo",
       ctaServices: "Angalia Huduma Zetu",
       pillClearance: "Kutoa Mzigo Siku 2 hadi 3",

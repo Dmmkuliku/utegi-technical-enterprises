@@ -29,8 +29,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: {
     default:
-      "Utegi Technical Enterprises (T) Ltd | Freight Forwarding, Customs & Engineering",
-    template: "%s | Utegi Technical Enterprises (T) Ltd",
+      "UTEGI TECHNICAL ENTERPRISES(INT) LTD | Freight Forwarding, Customs & Engineering",
+    template: "%s | UTEGI TECHNICAL ENTERPRISES(INT) LTD",
   },
   description:
     "Established in 1987 in Dar es Salaam, Tanzania. TAFFA & FIATA registered freight forwarding, electronic TRA & TPA customs clearance, port warehousing, and engineering services.",

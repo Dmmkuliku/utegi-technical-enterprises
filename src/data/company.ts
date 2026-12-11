@@ -41,8 +41,8 @@ export interface TeamMember {
 }
 
 export const COMPANY_INFO = {
-  name: "Utegi Technical Enterprises (T) Ltd",
-  shortName: "Utegi Technical Enterprises (T) Ltd",
+  name: "UTEGI TECHNICAL ENTERPRISES(INT) LTD",
+  shortName: "UTEGI TECHNICAL ENTERPRISES(INT) LTD",
   tagline: "Engineers, Clearing & Forwarding Agents, Import & Export",
   establishedYear: 1987,
   incorporationDate: "2nd April 1987",

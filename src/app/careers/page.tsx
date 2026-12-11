@@ -13,7 +13,7 @@ import { COMPANY_INFO } from "@/data/company";
 export const metadata: Metadata = {
   title: "Careers | Join Our Team",
   description:
-    "Explore career opportunities at Utegi Technical Enterprises (T) Ltd in Dar es Salaam, Tanzania. Submit your CV to our HR talent network.",
+    "Explore career opportunities at UTEGI TECHNICAL ENTERPRISES(INT) LTD in Dar es Salaam, Tanzania. Submit your CV to our HR talent network.",
 };
 
 export default function CareersPage() {
@@ -39,7 +39,7 @@ export default function CareersPage() {
               Careers
             </span>
             <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-tight">
-              Build Your Career With Utegi Technical Enterprises (T) Ltd
+              Build Your Career With UTEGI TECHNICAL ENTERPRISES(INT) LTD
             </h1>
             <p className="text-[15px] sm:text-lg text-slate-300 leading-relaxed">
               Join 35+ professionals backed by continuous training in modern port
