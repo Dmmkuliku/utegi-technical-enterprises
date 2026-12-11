@@ -4,18 +4,8 @@ import React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  BatteryCharging,
-  Building2,
   CheckCircle2,
-  HeartPulse,
-  Landmark,
-  Layers,
-  Mountain,
-  Plane,
-  PlugZap,
   ShieldCheck,
-  TrainFront,
-  Zap,
 } from "lucide-react";
 import {
   KEY_METRICS,
@@ -32,17 +22,13 @@ import {
   HoverLift,
 } from "@/components/MotionPrimitives";
 
-const TRUSTED_CLIENT_ICONS = [
-  { name: "Bank of Tanzania", Icon: Landmark },
-  { name: "TANESCO", Icon: Zap },
-  { name: "Tanzania Civil Aviation Authority (TCAA)", Icon: Plane },
-  { name: "China Railway Engineering Company", Icon: TrainFront },
-  { name: "HolleyPharm (T) Ltd", Icon: HeartPulse },
-  { name: "NIDA Textile Mills Ltd", Icon: Layers },
-  { name: "Chloride Exide", Icon: BatteryCharging },
-  { name: "Congo Loyal Will Mining SPRL", Icon: Mountain },
-  { name: "China Yong Tan Electric (T) LTD", Icon: PlugZap },
-  { name: "Cosmos Properties Limited", Icon: Building2 },
+const TRUSTED_CLIENT_LOGOS = [
+  { name: "Bank of Tanzania", logo: "/images/clients/bot.png" },
+  { name: "TANESCO", logo: "/images/clients/tanesco.png" },
+  { name: "Tanzania Civil Aviation Authority (TCAA)", logo: "/images/clients/tcaa.png" },
+  { name: "Chloride Exide", logo: "/images/clients/chloride-exide.png" },
+  { name: "NIDA Textile Mills Ltd", logo: "/images/clients/nida.ico" },
+  { name: "FIATA", logo: "/images/clients/fiata.png" },
 ];
 
 export default function HomePage() {
@@ -250,16 +236,20 @@ export default function HomePage() {
               className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-24 bg-gradient-to-l from-white dark:from-[#061024] to-transparent"
               aria-hidden="true"
             />
-            <div className="animate-marquee-left gap-4 sm:gap-6">
-              {[...TRUSTED_CLIENT_ICONS, ...TRUSTED_CLIENT_ICONS].map(
-                ({ name, Icon }, idx) => (
+            <div className="animate-marquee-left gap-5 sm:gap-7">
+              {[...TRUSTED_CLIENT_LOGOS, ...TRUSTED_CLIENT_LOGOS].map(
+                ({ name, logo }, idx) => (
                   <div
                     key={`${name}-${idx}`}
                     title={name}
-                    aria-label={name}
-                    className="flex h-20 w-24 sm:h-24 sm:w-28 shrink-0 items-center justify-center rounded-2xl bg-slate-50 dark:bg-navy-900/70 text-navy-900 dark:text-slate-100 ring-1 ring-slate-200/80 dark:ring-white/10 hover:text-brand-orange hover:ring-brand-orange/50 hover:bg-white dark:hover:bg-navy-800 hover:shadow-md transition-all"
+                    className="flex h-20 w-36 sm:h-24 sm:w-44 shrink-0 items-center justify-center rounded-2xl bg-white p-4 ring-1 ring-slate-200/80 dark:ring-white/15 shadow-sm hover:ring-brand-orange/50 hover:shadow-md transition-all"
                   >
-                    <Icon className="h-8 w-8 sm:h-9 sm:w-9" strokeWidth={1.75} />
+                    <img
+                      src={logo}
+                      alt={name}
+                      loading="lazy"
+                      className="max-h-12 sm:max-h-14 max-w-full w-auto object-contain"
+                    />
                   </div>
                 )
               )}
