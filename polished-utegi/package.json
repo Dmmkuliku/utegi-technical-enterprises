@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "package:hosting": "node scripts/package-hosting.mjs",
     "start": "next start",
     "lint": "eslint ."
   },

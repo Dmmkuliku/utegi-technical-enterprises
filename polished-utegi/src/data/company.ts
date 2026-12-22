@@ -131,34 +131,19 @@ export const KEY_METRICS = [
 
 export const COMPANY_VALUES = [
   {
-    title: "Integrity & Best Practices",
+    title: "Connected",
     description:
-      "We are guided by clear values and apply best practices in our daily work.",
+      "We invest in insight to get to the heart of our customers’ challenges. We are open and transparent in the way we work",
   },
   {
-    title: "Professionalism & Quality",
+    title: "Committed",
     description:
-      "We approach assignments with technical care and focus on dependable service.",
+      "Deeply involved in building relationships everything we do is with the long-term in mind. Our dedication to quality is the cornerstone of our success we get every detail right",
   },
   {
-    title: "Client Focus",
+    title: "Creative",
     description:
-      "We listen to clients' needs and work to deliver the right goods to the right place and person.",
-  },
-  {
-    title: "Compliance",
-    description:
-      "We arrange transport in line with applicable regulations and support smooth import and export procedures.",
-  },
-  {
-    title: "Sustainable Partnerships",
-    description:
-      "We build long-term, sustainable business relationships with our clients.",
-  },
-  {
-    title: "Technology & Innovation",
-    description:
-      "We use modern technology and IT solutions to support responsive, reliable operations.",
+      "We are constantly developing better ways of working. If we find a better way, we act upon it and share it",
   },
 ];
 

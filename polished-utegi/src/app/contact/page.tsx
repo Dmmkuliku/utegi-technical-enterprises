@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company";
 import { QuoteForm } from "@/components/QuoteForm";
+import { LocationMap } from "@/components/LocationMap";
 import {
   SiteContentAnchor,
   SiteContentImage,
@@ -193,15 +194,7 @@ export default async function ContactPage({
                 </div>
               </div>
 
-              {/* Map Embed */}
-              <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 h-64">
-                <iframe
-                  title="UTEGI TECHNICAL ENTREPRISES (INTL) LTD Dar es Salaam Headquarters Map"
-                  src="https://www.openstreetmap.org/export/embed.html?bbox=39.2810%2C-6.8240%2C39.2950%2C-6.8120&layer=mapnik&marker=-6.8178%2C39.2882"
-                  className="h-full w-full border-0"
-                  loading="lazy"
-                />
-              </div>
+              <LocationMap />
             </div>
           </div>
         </div>

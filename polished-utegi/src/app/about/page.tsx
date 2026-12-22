@@ -204,7 +204,7 @@ export default function AboutPage() {
               Our Values
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-navy-900">
-              Principles Behind Our Service
+              Our Values
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

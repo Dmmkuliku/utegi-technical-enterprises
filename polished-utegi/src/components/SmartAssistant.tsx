@@ -34,7 +34,7 @@ export function SmartAssistant() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "assistant",
-      text: `Hello! I'm Utegi's assistant. Ask me about ${COMPANY_INFO.name}, our logistics, engineering or ICT services, or how to contact our team.`,
+      text: "Hello! How can I help with your shipment, our services, or reaching the right team?",
     },
   ]);
 
@@ -64,7 +64,7 @@ export function SmartAssistant() {
         throw new Error(
           typeof result.error === "string"
             ? result.error
-            : "The assistant could not prepare an answer."
+            : "I couldn't find an answer just now. Please contact our team."
         );
       }
 
@@ -80,7 +80,7 @@ export function SmartAssistant() {
           text:
             requestError instanceof Error
               ? requestError.message
-              : "The assistant is temporarily unavailable. Please contact our team.",
+              : "We can't check that just now. Please contact our team.",
           link: { label: "Contact our team", href: "/contact" },
         },
       ]);
@@ -109,14 +109,14 @@ export function SmartAssistant() {
                     Utegi Info Desk
                   </div>
                   <div className="text-[11px] text-emerald-300">
-                    AI assistant • Company information
+                    Ask us about services, shipments or contact details
                   </div>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="Close assistant"
+                aria-label="Close Utegi Info Desk"
                 className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
@@ -160,7 +160,7 @@ export function SmartAssistant() {
               ))}
               {isSending && (
                 <p className="text-xs text-slate-500" role="status">
-                  Utegi's assistant is preparing an answer…
+                  One moment—I'm checking that for you…
                 </p>
               )}
             </div>

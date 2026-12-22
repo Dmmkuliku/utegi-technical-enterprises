@@ -80,8 +80,7 @@ export async function POST(request: Request) {
   if (!apiKey) {
     return Response.json(
       {
-        error:
-          "The AI assistant is not configured yet. Please contact our team directly.",
+        error: "Our info desk is unavailable right now. Please contact our team.",
       },
       { status: 503 }
     );
@@ -150,14 +149,14 @@ export async function POST(request: Request) {
     });
   } catch {
     return Response.json(
-      { error: "The assistant is temporarily unavailable. Please contact our team." },
+      { error: "Our Info Desk is temporarily unavailable. Please contact our team." },
       { status: 502 }
     );
   }
 
   if (!providerResponse.ok) {
     return Response.json(
-      { error: "The assistant is temporarily unavailable. Please contact our team." },
+      { error: "Our Info Desk is temporarily unavailable. Please contact our team." },
       { status: 502 }
     );
   }
@@ -167,7 +166,7 @@ export async function POST(request: Request) {
     result = await providerResponse.json();
   } catch {
     return Response.json(
-      { error: "The assistant returned an invalid response. Please contact our team." },
+      { error: "We couldn't prepare an answer just now. Please contact our team." },
       { status: 502 }
     );
   }
@@ -180,7 +179,7 @@ export async function POST(request: Request) {
 
   if (typeof answer !== "string" || !answer.trim()) {
     return Response.json(
-      { error: "The assistant could not prepare an answer. Please contact our team." },
+      { error: "We couldn't prepare an answer just now. Please contact our team." },
       { status: 502 }
     );
   }
