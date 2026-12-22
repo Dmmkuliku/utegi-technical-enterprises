@@ -5,7 +5,8 @@ const appRoot = path.dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  outputFileTracingRoot: path.resolve(appRoot, ".."),
+  outputFileTracingRoot:
+    process.env.VERCEL === "1" ? appRoot : path.resolve(appRoot, ".."),
   async headers() {
     const contentSecurityPolicy = [
       "default-src 'self'",
