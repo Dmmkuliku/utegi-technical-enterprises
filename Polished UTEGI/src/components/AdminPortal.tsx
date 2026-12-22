@@ -67,6 +67,12 @@ export function AdminPortal() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSigningIn, setIsSigningIn] = useState(false);
+  const [isRequestingPasswordReset, setIsRequestingPasswordReset] = useState(false);
+  const [isSendingPasswordReset, setIsSendingPasswordReset] = useState(false);
+  const [isCompletingInvite, setIsCompletingInvite] = useState(false);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [isSettingPassword, setIsSettingPassword] = useState(false);
   const [items, setItems] = useState<NewsItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isAuthorized, setIsAuthorized] = useState(false);
@@ -74,6 +80,19 @@ export function AdminPortal() {
   const [draft, setDraft] = useState<NewsDraft>(createEmptyDraft);
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+
+  useEffect(() => {
+    if (window.sessionStorage.getItem("utegi-admin-password-setup") === "true") {
+      setIsCompletingInvite(true);
+      window.sessionStorage.removeItem("utegi-admin-password-setup");
+    }
+
+    const authError = window.sessionStorage.getItem("utegi-admin-auth-error");
+    if (authError) {
+      setError(authError);
+      window.sessionStorage.removeItem("utegi-admin-auth-error");
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -181,6 +200,69 @@ export function AdminPortal() {
       setError("Sign in failed because the authentication service could not be reached.");
     } finally {
       setIsSigningIn(false);
+    }
+  }
+
+  async function handlePasswordReset(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase) return;
+
+    setIsSendingPasswordReset(true);
+    setError("");
+    setNotice("");
+
+    try {
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(
+        email.trim(),
+        { redirectTo: `${window.location.origin}/admin` }
+      );
+
+      if (resetError) {
+        setError(resetError.message);
+      } else {
+        setNotice("Password setup link sent. Check your email and open the link on this website.");
+        setIsRequestingPasswordReset(false);
+      }
+    } catch {
+      setError("Could not send a password setup link because the authentication service could not be reached.");
+    } finally {
+      setIsSendingPasswordReset(false);
+    }
+  }
+
+  async function handleSetPassword(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase) return;
+
+    if (newPassword.length < 8) {
+      setError("Choose a password with at least 8 characters.");
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setError("The passwords do not match.");
+      return;
+    }
+
+    setIsSettingPassword(true);
+    setError("");
+
+    try {
+      const { error: updateError } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
+
+      if (updateError) {
+        setError(updateError.message);
+      } else {
+        setNewPassword("");
+        setConfirmPassword("");
+        setIsCompletingInvite(false);
+        setNotice("Password created. You can now manage website content.");
+      }
+    } catch {
+      setError("Could not set your password because the authentication service could not be reached.");
+    } finally {
+      setIsSettingPassword(false);
     }
   }
 
@@ -331,7 +413,7 @@ export function AdminPortal() {
     return (
       <AdminShell>
         <form
-          onSubmit={handleSignIn}
+          onSubmit={isRequestingPasswordReset ? handlePasswordReset : handleSignIn}
           className="mx-auto max-w-md rounded-2xl bg-white p-7 shadow-sm ring-1 ring-slate-200 sm:p-9"
         >
           <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-white">
@@ -341,9 +423,11 @@ export function AdminPortal() {
             Administrator sign in
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Use the account created for you in Supabase Authentication.
+            Admin accounts are created by invitation. Open your invitation email
+            to finish setup; public sign-up is disabled.
           </p>
           {error && <StatusMessage type="error">{error}</StatusMessage>}
+          {notice && <StatusMessage type="success">{notice}</StatusMessage>}
           <label className="mt-6 block text-sm font-medium text-slate-700">
             Email address
             <input
@@ -355,23 +439,98 @@ export function AdminPortal() {
               className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/20"
             />
           </label>
-          <label className="mt-4 block text-sm font-medium text-slate-700">
-            Password
+          {!isRequestingPasswordReset && (
+            <label className="mt-4 block text-sm font-medium text-slate-700">
+              Password
+              <input
+                required
+                autoComplete="current-password"
+                type="password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/20"
+              />
+            </label>
+          )}
+          <button
+            type="submit"
+            disabled={isRequestingPasswordReset ? isSendingPasswordReset : isSigningIn}
+            className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-brand-orange px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-orange-dark disabled:cursor-wait disabled:opacity-60"
+          >
+            {isRequestingPasswordReset
+              ? isSendingPasswordReset
+                ? "Sending link…"
+                : "Send password setup link"
+              : isSigningIn
+                ? "Signing in…"
+                : "Sign in"}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setIsRequestingPasswordReset((current) => !current);
+              setError("");
+              setNotice("");
+            }}
+            className="mt-4 w-full text-center text-sm font-medium text-navy-800 underline underline-offset-4 hover:text-brand-orange"
+          >
+            {isRequestingPasswordReset
+              ? "Return to sign in"
+              : "Need to set or reset your password?"}
+          </button>
+        </form>
+      </AdminShell>
+    );
+  }
+
+  if (isCompletingInvite) {
+    return (
+      <AdminShell>
+        <form
+          onSubmit={handleSetPassword}
+          className="mx-auto max-w-md rounded-2xl bg-white p-7 shadow-sm ring-1 ring-slate-200 sm:p-9"
+        >
+          <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-white">
+            <Newspaper className="h-6 w-6" />
+          </div>
+          <h1 className="font-display text-2xl font-bold text-navy-950">
+            Create your admin password
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            Your invitation is verified. Set a password to use whenever you
+            return to the website admin portal.
+          </p>
+          {error && <StatusMessage type="error">{error}</StatusMessage>}
+          <label className="mt-6 block text-sm font-medium text-slate-700">
+            New password
             <input
               required
-              autoComplete="current-password"
+              minLength={8}
+              autoComplete="new-password"
               type="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
+              value={newPassword}
+              onChange={(event) => setNewPassword(event.target.value)}
+              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/20"
+            />
+          </label>
+          <label className="mt-4 block text-sm font-medium text-slate-700">
+            Confirm password
+            <input
+              required
+              minLength={8}
+              autoComplete="new-password"
+              type="password"
+              value={confirmPassword}
+              onChange={(event) => setConfirmPassword(event.target.value)}
               className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/20"
             />
           </label>
           <button
             type="submit"
-            disabled={isSigningIn}
+            disabled={isSettingPassword}
             className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-brand-orange px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-orange-dark disabled:cursor-wait disabled:opacity-60"
           >
-            {isSigningIn ? "Signing in…" : "Sign in"}
+            {isSettingPassword ? "Saving password…" : "Create password"}
           </button>
         </form>
       </AdminShell>

@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SmartAssistant } from "@/components/SmartAssistant";
 import { SiteContentProvider } from "@/components/SiteContent";
+import { SupabaseAuthCallback } from "@/components/SupabaseAuthCallback";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -54,6 +55,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
       </head>
       <body className="min-h-screen flex flex-col bg-white dark:bg-[#061024] text-slate-900 dark:text-slate-100 text-base">
+        <SupabaseAuthCallback />
         <PreferencesProvider>
           <SiteContentProvider>
             <Header />

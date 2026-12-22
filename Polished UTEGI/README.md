@@ -34,6 +34,7 @@ See `.env.example` for the expected variable names.
 1. Apply `supabase/migrations/20260601000000_news_and_media.sql` to the production Supabase project.
 2. Create or invite the administrator account in Supabase Authentication.
 3. Set `ADMIN_EMAILS` to the administrator's email address.
-4. After deployment, sign in at `/admin`.
+4. The administrator opens the Supabase invitation email. The website verifies the invitation and prompts them to create an admin password. If the invitation was already used or expired, use **Need to set or reset your password?** on `/admin` to request a new password link.
+5. After setup, sign in at `/admin` to manage news, events, and website content.
 
 The admin portal and AI chatbot require their corresponding production environment settings to be configured before they can operate.
