@@ -67,7 +67,7 @@ export const SITE_CONTENT_GROUPS: SiteContentGroup[] = [
       field(
         "about.hero.intro",
         "Introduction",
-        `Founded by ${COMPANY_INFO.founder}, UTEGI TECHNICAL ENTREPRISES (INTL) LTD has served clients for over four decades. The company was incorporated on ${COMPANY_INFO.incorporationDate} (Cert. No. ${COMPANY_INFO.incorporationNumber}).`,
+        `Founded in ${COMPANY_INFO.establishedYear} by ${COMPANY_INFO.founder}, UTEGI TECHNICAL ENTERPRISES (INTL) LTD has served clients for over four decades. The company was incorporated on ${COMPANY_INFO.incorporationDate} (Cert. No. ${COMPANY_INFO.incorporationNumber}).`,
         "textarea"
       ),
       field(
@@ -128,6 +128,8 @@ export const SITE_CONTENT_GROUPS: SiteContentGroup[] = [
         field(`services.${service.slug}.description`, `${service.shortTitle} details (separate paragraphs with a blank line)`, service.description.join("\n\n"), "textarea"),
         field(`services.${service.slug}.highlights`, `${service.shortTitle} highlights (one per line)`, service.highlights.join("\n"), "textarea"),
         field(`services.${service.slug}.image`, `${service.shortTitle} image`, service.image, "image"),
+        field(`services.${service.slug}.iconName`, `${service.shortTitle} icon key`, service.iconName),
+        field(`services.${service.slug}.displayOrder`, `${service.shortTitle} display order`, String(SERVICES.indexOf(service) + 1)),
       ]),
     ],
     collapsible: true,
@@ -152,10 +154,15 @@ export const SITE_CONTENT_GROUPS: SiteContentGroup[] = [
       ),
       field("contact.phone", "Office phone", COMPANY_INFO.contact.phone),
       field("contact.cell", "Mobile / direct desk", COMPANY_INFO.contact.cell),
+      field("contact.whatsappNumber", "WhatsApp number (international digits)", COMPANY_INFO.contact.cellRaw),
+      field("contact.whatsappEnabled", "Show floating WhatsApp button (true or false)", "true"),
       field("contact.fax", "Fax", COMPANY_INFO.contact.fax),
       field("contact.email", "General email", COMPANY_INFO.contact.email),
       field("contact.hrEmail", "Human Resources email", COMPANY_INFO.contact.hrEmail),
       field("contact.address", "Office address", COMPANY_INFO.address.full, "textarea"),
+      field("social.linkedin", "LinkedIn profile URL", ""),
+      field("social.facebook", "Facebook profile URL", ""),
+      field("social.instagram", "Instagram profile URL", ""),
     ],
   },
   {

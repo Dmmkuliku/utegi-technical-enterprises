@@ -7,6 +7,7 @@ import { COMPANY_INFO } from "@/data/company";
 import { UI_TEXT } from "@/data/translations";
 import { usePreferences } from "./PreferencesProvider";
 import { FadeIn } from "./MotionPrimitives";
+import { useSiteContentValue } from "@/components/SiteContent";
 
 interface QuoteBannerProps {
   title?: string;
@@ -16,6 +17,8 @@ interface QuoteBannerProps {
 export function QuoteBanner({ title, subtitle }: QuoteBannerProps) {
   const { lang } = usePreferences();
   const t = UI_TEXT[lang].sections;
+  const phone = useSiteContentValue("contact.cell", COMPANY_INFO.contact.cell);
+  const phoneHref = phone.replace(/[^\d+]/g, "");
 
   return (
     <section className="relative overflow-hidden bg-navy-950 py-16 sm:py-20">
@@ -45,18 +48,18 @@ export function QuoteBanner({ title, subtitle }: QuoteBannerProps) {
 
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
               <Link
-                href="/contact#quote"
+                href="/get-a-quote#quote"
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-brand-orange px-6 text-[15px] font-semibold text-white shadow-lg shadow-brand-orange/25 hover:bg-brand-orange-dark hover:-translate-y-0.5 transition-all"
               >
                 {t.requestQuote}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
-                href={`tel:${COMPANY_INFO.contact.cellRaw}`}
+                href={`tel:${phoneHref}`}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-white/10 px-6 text-[15px] font-semibold text-white ring-1 ring-white/20 hover:bg-white/15 hover:-translate-y-0.5 transition-all"
               >
                 <Phone className="h-4 w-4 text-brand-orange" />
-                {COMPANY_INFO.contact.cell}
+                {phone}
               </a>
             </div>
           </div>

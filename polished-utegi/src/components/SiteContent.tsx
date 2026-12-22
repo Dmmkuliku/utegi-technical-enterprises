@@ -79,6 +79,10 @@ export function useSiteContentValue(key: string, fallback: string) {
     : fallback;
 }
 
+export function useSiteContentValues() {
+  return useContext(SiteContentContext).values;
+}
+
 export function SiteContentText({
   contentKey,
   fallback,
@@ -168,6 +172,34 @@ export function SiteContentAnchor({
   return (
     <a href={href} className={className}>
       {children ?? value}
+    </a>
+  );
+}
+
+export function SiteContentExternalAnchor({
+  contentKey,
+  className,
+  children,
+}: {
+  contentKey: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  const value = useSiteContentValue(contentKey, "").trim();
+  let href = "";
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      href = url.toString();
+    }
+  } catch {
+    href = "";
+  }
+
+  if (!href) return null;
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      {children}
     </a>
   );
 }

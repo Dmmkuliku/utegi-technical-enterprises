@@ -2,13 +2,22 @@
 
 import React from "react";
 import Link from "next/link";
-import { MapPin, Phone, Mail, ExternalLink } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  ExternalLink,
+  Linkedin,
+  Facebook,
+  Instagram,
+} from "lucide-react";
 import { COMPANY_INFO, SERVICES } from "@/data/company";
 import { UI_TEXT } from "@/data/translations";
 import { usePreferences } from "./PreferencesProvider";
 import { Logo } from "./Logo";
 import {
   SiteContentAnchor,
+  SiteContentExternalAnchor,
   SiteContentText,
 } from "@/components/SiteContent";
 
@@ -65,8 +74,8 @@ export function Footer() {
                 { label: nav.about, href: "/about" },
                 { label: nav.careers, href: "/careers" },
                 { label: nav.contact, href: "/contact" },
-                { label: nav.news, href: "/news" },
-                { label: nav.getQuote, href: "/contact#quote" },
+                { label: nav.news, href: "/news-and-events" },
+                { label: nav.getQuote, href: "/get-a-quote#quote" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link
@@ -95,7 +104,7 @@ export function Footer() {
                   />
                 </span>
               </li>
-              <li>
+              <li className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <SiteContentAnchor
                   contentKey="contact.phone"
                   fallback={COMPANY_INFO.contact.phone}
@@ -103,17 +112,22 @@ export function Footer() {
                   className="flex items-center gap-2.5 hover:text-white transition-colors"
                 >
                   <Phone className="h-4 w-4 text-brand-orange shrink-0" />
-                  <span>
-                    <SiteContentText
-                      contentKey="contact.phone"
-                      fallback={COMPANY_INFO.contact.phone}
-                    />
-                    {" / "}
-                    <SiteContentText
-                      contentKey="contact.cell"
-                      fallback={COMPANY_INFO.contact.cell}
-                    />
-                  </span>
+                  <SiteContentText
+                    contentKey="contact.phone"
+                    fallback={COMPANY_INFO.contact.phone}
+                  />
+                </SiteContentAnchor>
+                <span aria-hidden="true">/</span>
+                <SiteContentAnchor
+                  contentKey="contact.cell"
+                  fallback={COMPANY_INFO.contact.cell}
+                  kind="phone"
+                  className="hover:text-white transition-colors"
+                >
+                  <SiteContentText
+                    contentKey="contact.cell"
+                    fallback={COMPANY_INFO.contact.cell}
+                  />
                 </SiteContentAnchor>
               </li>
               <li>
@@ -131,6 +145,17 @@ export function Footer() {
                 </SiteContentAnchor>
               </li>
             </ul>
+            <div className="mt-5 flex items-center gap-4">
+              <SiteContentExternalAnchor contentKey="social.linkedin" className="text-slate-300 transition-colors hover:text-white">
+                <><Linkedin className="h-5 w-5" /><span className="sr-only">LinkedIn</span></>
+              </SiteContentExternalAnchor>
+              <SiteContentExternalAnchor contentKey="social.facebook" className="text-slate-300 transition-colors hover:text-white">
+                <><Facebook className="h-5 w-5" /><span className="sr-only">Facebook</span></>
+              </SiteContentExternalAnchor>
+              <SiteContentExternalAnchor contentKey="social.instagram" className="text-slate-300 transition-colors hover:text-white">
+                <><Instagram className="h-5 w-5" /><span className="sr-only">Instagram</span></>
+              </SiteContentExternalAnchor>
+            </div>
           </div>
         </div>
 
@@ -138,15 +163,24 @@ export function Footer() {
           <p>
             &copy; {currentYear} {COMPANY_INFO.name}. {t.rights}
           </p>
-          <a
-            href={COMPANY_INFO.contact.webmailUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-slate-300 hover:text-brand-orange transition-colors"
-          >
-            {t.webmail}
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("utegi-open-assistant"))}
+              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-brand-orange transition-colors"
+            >
+              Ask Utegi
+            </button>
+            <a
+              href={COMPANY_INFO.contact.webmailUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-brand-orange transition-colors"
+            >
+              {t.webmail}
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

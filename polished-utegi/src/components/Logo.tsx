@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { useSiteContentValue } from "@/components/SiteContent";
 
 interface LogoProps {
@@ -18,10 +19,13 @@ export function Logo({ variant = "dark", className = "" }: LogoProps) {
         isLight ? "rounded-xl bg-white px-3 py-2 shadow-sm" : ""
       } ${className}`}
     >
-      <img
+      <Image
         src={logo}
-        alt="UTEGI TECHNICAL ENTREPRISES (INTL) LTD, Engineers, Clearing & Forwarding Agents, Import & Export"
-        className="h-11 sm:h-12 w-auto object-contain"
+        alt="UTEGI TECHNICAL ENTERPRISES (INTL) LTD, Engineers, Clearing & Forwarding Agents, Import & Export"
+        width={200}
+        height={56}
+        unoptimized
+        className="h-9 w-auto max-w-full object-contain sm:h-12"
       />
     </div>
   );

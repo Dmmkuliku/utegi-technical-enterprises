@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
 import React from "react";
-import {
-  Mail,
-  GraduationCap,
-  Users,
-  ShieldCheck,
-  Briefcase,
-  ArrowRight,
-} from "lucide-react";
+import { GraduationCap, Users, ShieldCheck } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company";
+import { CareersOpenings } from "@/components/CareersOpenings";
 import {
-  SiteContentAnchor,
   SiteContentImage,
   SiteContentText,
 } from "@/components/SiteContent";
@@ -18,7 +11,8 @@ import {
 export const metadata: Metadata = {
   title: "Careers | Join Our Team",
   description:
-    "Explore career opportunities at UTEGI TECHNICAL ENTREPRISES (INTL) LTD in Dar es Salaam, Tanzania. Submit your CV to our HR talent network.",
+    "Explore career opportunities at UTEGI TECHNICAL ENTERPRISES (INTL) LTD in Dar es Salaam, Tanzania.",
+  alternates: { canonical: "/careers" },
 };
 
 export default function CareersPage() {
@@ -92,55 +86,9 @@ export default function CareersPage() {
             ))}
           </div>
 
-          {/* Current Positions Notice */}
-          <div className="rounded-3xl bg-slate-50 p-8 sm:p-12 ring-1 ring-slate-200">
-            <div className="grid lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-8 space-y-4">
-                <div className="inline-flex items-center gap-2 rounded-full bg-navy-100 px-3.5 py-1 text-xs font-semibold text-navy-900">
-                  <Briefcase className="h-3.5 w-3.5 text-brand-orange" />
-                  Current Vacancies Status
-                </div>
-                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">
-                  <SiteContentText
-                    contentKey="careers.vacancies.title"
-                    fallback="No Open Positions Right Now (Speculative CVs Welcome)"
-                  />
-                </h2>
-                <p className="text-base text-slate-600 leading-relaxed">
-                  <SiteContentText
-                    contentKey="careers.vacancies.description"
-                    fallback="We currently have no open positions. However, we are always glad to hear from talented clearing & forwarding specialists, customs declarants, logistics coordinators, and mechanical/electrical engineers. Resumes received are kept on file and reviewed first as new positions become available."
-                  />
-                </p>
-              </div>
-
-              <div className="lg:col-span-4 rounded-2xl bg-navy-900 p-7 text-white space-y-4">
-                <h3 className="font-display text-lg font-bold">
-                  Submit Your Resume
-                </h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Send your updated CV and cover letter directly to our Human
-                  Resources department with your area of expertise in the subject
-                  line.
-                </p>
-                <SiteContentAnchor
-                  contentKey="contact.hrEmail"
-                  fallback={COMPANY_INFO.contact.hrEmail}
-                  kind="email"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-orange px-5 py-3 text-sm font-semibold text-white hover:bg-brand-orange-dark transition-colors"
-                >
-                  <Mail className="h-4 w-4" />
-                  <SiteContentText
-                    contentKey="contact.hrEmail"
-                    fallback={COMPANY_INFO.contact.hrEmail}
-                  />
-                  <ArrowRight className="h-4 w-4" />
-                </SiteContentAnchor>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
+      <CareersOpenings />
     </div>
   );
 }

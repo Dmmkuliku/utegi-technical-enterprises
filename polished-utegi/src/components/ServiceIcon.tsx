@@ -31,6 +31,10 @@ const ICON_MAP = {
 
 export type IconKey = keyof typeof ICON_MAP;
 
+export function isIconKey(value: string): value is IconKey {
+  return Object.prototype.hasOwnProperty.call(ICON_MAP, value);
+}
+
 export function ServiceIcon({
   name,
   className = "h-5 w-5",

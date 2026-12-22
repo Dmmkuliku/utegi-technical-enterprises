@@ -6,6 +6,7 @@ import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { getSupabaseBrowserClient } from "@/lib/supabase-browser";
 import { SiteContentEditor } from "@/components/SiteContentEditor";
 import { LogOut, Newspaper, Plus, Save, Trash2, Upload, X } from "lucide-react";
+import { AdminDataManagers } from "@/components/AdminDataManagers";
 
 interface NewsItem {
   id: string;
@@ -16,6 +17,9 @@ interface NewsItem {
   image_url: string | null;
   published_at: string;
   is_published: boolean;
+  category: "Company News" | "Industry Updates" | "Upcoming Events" | "Press Release";
+  event_date: string | null;
+  event_location: string | null;
 }
 
 interface NewsDraft {
@@ -26,6 +30,9 @@ interface NewsDraft {
   image_url: string;
   published_at: string;
   is_published: boolean;
+  category: "Company News" | "Industry Updates" | "Upcoming Events" | "Press Release";
+  event_date: string;
+  event_location: string;
 }
 
 function localDateTimeValue(value: string) {
@@ -43,6 +50,9 @@ function createEmptyDraft(): NewsDraft {
     image_url: "",
     published_at: localDateTimeValue(new Date().toISOString()),
     is_published: false,
+    category: "Company News",
+    event_date: "",
+    event_location: "",
   };
 }
 
@@ -634,6 +644,9 @@ export function AdminPortal() {
                           image_url: item.image_url ?? "",
                           published_at: localDateTimeValue(item.published_at),
                           is_published: item.is_published,
+                          category: item.category,
+                          event_date: item.event_date ?? "",
+                          event_location: item.event_location ?? "",
                         });
                         setError("");
                         setNotice("");
@@ -729,9 +742,9 @@ export function AdminPortal() {
                   className="admin-input"
                 />
               </Field>
-              <Field label="Full content">
+              <Field label="Article body (Markdown: **bold**, *italic*, # headings, - lists)">
                 <textarea
-                  rows={5}
+                  rows={8}
                   maxLength={8000}
                   value={draft.body}
                   onChange={(event) =>
@@ -740,6 +753,53 @@ export function AdminPortal() {
                   className="admin-input"
                 />
               </Field>
+              <Field label="Category">
+                <select
+                  value={draft.category}
+                  onChange={(event) =>
+                    setDraft((current) => ({
+                      ...current,
+                      category: event.target.value as NewsDraft["category"],
+                    }))
+                  }
+                  className="admin-input"
+                >
+                  <option>Company News</option>
+                  <option>Industry Updates</option>
+                  <option>Upcoming Events</option>
+                  <option>Press Release</option>
+                </select>
+              </Field>
+              {draft.category === "Upcoming Events" && (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field label="Event date">
+                    <input
+                      type="date"
+                      value={draft.event_date}
+                      onChange={(event) =>
+                        setDraft((current) => ({
+                          ...current,
+                          event_date: event.target.value,
+                        }))
+                      }
+                      className="admin-input"
+                    />
+                  </Field>
+                  <Field label="Event location">
+                    <input
+                      maxLength={180}
+                      value={draft.event_location}
+                      onChange={(event) =>
+                        setDraft((current) => ({
+                          ...current,
+                          event_location: event.target.value,
+                        }))
+                      }
+                      className="admin-input"
+                    />
+                  </Field>
+                </div>
+              )}
               <Field label="Feature image">
                 <div className="flex flex-wrap items-center gap-3">
                   <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
@@ -820,6 +880,7 @@ export function AdminPortal() {
             </form>
           </section>
         </div>
+        <AdminDataManagers accessToken={session.access_token} />
         </div>
       ) : (
         <div className="max-w-2xl">

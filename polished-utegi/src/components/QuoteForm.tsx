@@ -1,23 +1,34 @@
 "use client";
 
-import React, { useState } from "react";
-import { CheckCircle2, Send, Mail } from "lucide-react";
-import { COMPANY_INFO, SERVICES } from "@/data/company";
+import React, { useRef, useState } from "react";
+import { CheckCircle2, Send } from "lucide-react";
+import { SERVICES } from "@/data/company";
 
 export function QuoteForm({
   defaultService = "",
   defaultSpecs = "",
+  formType = "quote",
 }: {
   defaultService?: string;
   defaultSpecs?: string;
+  formType?: "quote" | "contact";
 }) {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [website, setWebsite] = useState("");
+  const submissionToken = useRef<string | null>(null);
+  const inFlight = useRef(false);
   const [formData, setFormData] = useState({
     fullName: "",
     company: "",
     email: "",
     phone: "",
-    service: defaultService || "freight-forwarding",
+    service: SERVICES.some((service) => service.slug === defaultService)
+      ? defaultService
+      : defaultService === "general-inquiry"
+        ? defaultService
+        : "freight-forwarding",
     transportMode: "Sea Freight",
     route: "",
     message: defaultSpecs ? `${defaultSpecs}\n\n` : "",
@@ -31,43 +42,65 @@ export function QuoteForm({
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
-  };
+    if (inFlight.current) return;
+    inFlight.current = true;
+    setIsSubmitting(true);
+    setError("");
 
-  const mailtoHref = `mailto:${COMPANY_INFO.contact.email}?subject=${encodeURIComponent(
-    `Quote Inquiry: ${formData.service} (${formData.company || formData.fullName})`
-  )}&body=${encodeURIComponent(
-    `Name: ${formData.fullName}\nCompany: ${formData.company}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nService: ${formData.service}\nMode: ${formData.transportMode}\nOrigin / Destination: ${formData.route}\n\nDetails:\n${formData.message}`
-  )}`;
+    try {
+      submissionToken.current ??= window.crypto.randomUUID();
+      const response = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          formType,
+          website,
+          submissionToken: submissionToken.current,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(
+          typeof result.error === "string"
+            ? result.error
+            : "Your request could not be submitted."
+        );
+      }
+      setSubmitted(true);
+      submissionToken.current = null;
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error
+          ? submitError.message
+          : "Your request could not be submitted. Please try again."
+      );
+    } finally {
+      inFlight.current = false;
+      setIsSubmitting(false);
+    }
+  };
 
   if (submitted) {
     return (
-      <div className="rounded-2xl bg-emerald-50 p-8 sm:p-10 ring-1 ring-emerald-200 text-center space-y-5">
+      <div
+        role="status"
+        className="rounded-2xl bg-emerald-50 p-8 sm:p-10 ring-1 ring-emerald-200 text-center space-y-5"
+      >
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white">
           <CheckCircle2 className="h-7 w-7" />
         </div>
         <h3 className="font-display text-2xl font-bold text-navy-900">
-          Inquiry Prepared Successfully
+          Request Received
         </h3>
         <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-          Thank you, <strong>{formData.fullName}</strong>. Your quotation details
-          have been formatted for our Dar es Salaam operations desk. Click below to
-          open your email client and send directly to{" "}
-          <span className="font-semibold text-navy-900">
-            {COMPANY_INFO.contact.email}
-          </span>
-          , or call us 24/7 at {COMPANY_INFO.contact.cell}.
+          Thank you, <strong>{formData.fullName}</strong>. Your request has been
+          securely received by our team. We will follow up using the contact
+          details you provided.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <a
-            href={mailtoHref}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-orange px-6 py-3 text-sm font-semibold text-white hover:bg-brand-orange-dark transition-colors"
-          >
-            <Mail className="h-4 w-4" />
-            Send via Email Client
-          </a>
           <button
             type="button"
             onClick={() => setSubmitted(false)}
@@ -82,6 +115,22 @@ export function QuoteForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      <label
+        htmlFor="website"
+        className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+        aria-hidden="true"
+      >
+        Leave this field empty
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(event) => setWebsite(event.target.value)}
+        />
+      </label>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label
@@ -133,6 +182,8 @@ export function QuoteForm({
             name="email"
             type="email"
             required
+            maxLength={254}
+            autoComplete="email"
             value={formData.email}
             onChange={handleChange}
             placeholder="name@company.co.tz"
@@ -151,6 +202,9 @@ export function QuoteForm({
             name="phone"
             type="tel"
             required
+            maxLength={40}
+            pattern="[\d+().\s-]{7,40}"
+            autoComplete="tel"
             value={formData.phone}
             onChange={handleChange}
             placeholder="+255 7XX XXX XXX"
@@ -170,6 +224,7 @@ export function QuoteForm({
           <select
             id="service"
             name="service"
+            required
             value={formData.service}
             onChange={handleChange}
             className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/20"
@@ -241,6 +296,7 @@ export function QuoteForm({
           name="message"
           rows={4}
           required
+          maxLength={5000}
           value={formData.message}
           onChange={handleChange}
           placeholder="Share cargo type, approximate weight/volume, container size, expected arrival date, or engineering requirements..."
@@ -248,12 +304,18 @@ export function QuoteForm({
         />
       </div>
 
+      {error && (
+        <p role="alert" aria-live="assertive" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
+          {error}
+        </p>
+      )}
       <button
         type="submit"
-        className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-brand-orange px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-orange/25 hover:bg-brand-orange-dark transition-all cursor-pointer"
+        disabled={isSubmitting}
+        className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-brand-orange px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-orange/25 transition-all hover:bg-brand-orange-dark disabled:cursor-wait disabled:opacity-60"
       >
         <Send className="h-4 w-4" />
-        Submit Quote Request
+        {isSubmitting ? "Submitting…" : "Submit Quote Request"}
       </button>
     </form>
   );

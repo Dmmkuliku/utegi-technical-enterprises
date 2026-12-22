@@ -58,7 +58,7 @@ export function CommandPalette() {
         title: "Request a Freight or Engineering Quote",
         subtitle: "Open the quotation & inquiry form",
         category: "Quick Action",
-        href: "/contact#quote",
+        href: "/get-a-quote#quote",
         icon: "mail",
       },
       {

@@ -191,7 +191,7 @@ export default async function ServiceDetailPage({
                 </p>
                 <div className="space-y-3 pt-1">
                   <Link
-                    href={`/contact?service=${service.slug}#quote`}
+                    href={`/get-a-quote?service=${service.slug}#quote`}
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-orange px-5 py-3 text-sm font-semibold text-white hover:bg-brand-orange-dark transition-colors"
                   >
                     Request a Quote

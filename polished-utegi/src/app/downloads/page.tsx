@@ -4,7 +4,8 @@ import { Download, FileText } from "lucide-react";
 export const metadata: Metadata = {
   title: "Downloads",
   description:
-    "Download the company profile and ICT solutions brochure from UTEGI TECHNICAL ENTREPRISES (INTL) LTD.",
+    "Download the company profile and ICT solutions brochure from UTEGI TECHNICAL ENTERPRISES (INTL) LTD.",
+  alternates: { canonical: "/downloads" },
 };
 
 const DOWNLOADS = [
@@ -16,7 +17,7 @@ const DOWNLOADS = [
     fileName: "utegi-company-profile.pdf",
   },
   {
-    title: "ICT Solutions Services",
+    title: "ICT Solutions",
     description:
       "Read about our ICT services, including computer networks, software, web development, and equipment supply.",
     href: "/downloads/ict-solutions-services.pdf",

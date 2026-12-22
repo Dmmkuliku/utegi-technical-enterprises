@@ -180,7 +180,7 @@ export function FreightCalculator() {
               </div>
 
               <Link
-                href={`/contact?service=freight-forwarding&specs=${encodeURIComponent(
+                href={`/get-a-quote?service=freight-forwarding&specs=${encodeURIComponent(
                   quoteSummary
                 )}#quote`}
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-brand-orange px-5 text-[15px] font-semibold text-white hover:bg-brand-orange-dark transition-colors"

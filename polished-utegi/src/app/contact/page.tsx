@@ -21,7 +21,8 @@ import {
 export const metadata: Metadata = {
   title: "Contact Us & Request a Quote | Dar es Salaam HQ",
   description:
-    "Contact UTEGI TECHNICAL ENTREPRISES (INTL) LTD at Samora Avenue, Clock Tower, Dar es Salaam, Tanzania. Request a freight forwarding, customs clearance, ICT, or engineering quotation.",
+    "Contact UTEGI TECHNICAL ENTERPRISES (INTL) LTD at Samora Avenue, Clock Tower, Dar es Salaam, Tanzania. Request a freight forwarding, customs clearance, ICT, or engineering quotation.",
+  alternates: { canonical: "/contact" },
 };
 
 export default async function ContactPage({
@@ -86,7 +87,11 @@ export default async function ContactPage({
                   promptly with transparent, competitive rates.
                 </p>
               </div>
-              <QuoteForm defaultService={params.service} defaultSpecs={params.specs} />
+              <QuoteForm
+                defaultService={params.service}
+                defaultSpecs={params.specs}
+                formType="contact"
+              />
             </div>
 
             {/* Office Contact Card */}

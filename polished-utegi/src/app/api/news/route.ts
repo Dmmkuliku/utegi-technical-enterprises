@@ -20,7 +20,7 @@ export async function GET() {
   });
   const { data, error } = await supabase
     .from("news_events")
-    .select("id,title,slug,summary,body,image_url,published_at")
+    .select("id,title,slug,summary,body,image_url,published_at,category,event_date,event_location")
     .eq("is_published", true)
     .order("published_at", { ascending: false });
 

@@ -9,7 +9,17 @@ interface NewsPayload {
   image_url: string | null;
   published_at: string;
   is_published: boolean;
+  category: "Company News" | "Industry Updates" | "Upcoming Events" | "Press Release";
+  event_date: string | null;
+  event_location: string | null;
 }
+
+const NEWS_CATEGORIES = [
+  "Company News",
+  "Industry Updates",
+  "Upcoming Events",
+  "Press Release",
+] as const;
 
 function parseNewsPayload(value: unknown): NewsPayload | Response {
   if (!value || typeof value !== "object") {
@@ -26,6 +36,15 @@ function parseNewsPayload(value: unknown): NewsPayload | Response {
   const publishedAt =
     typeof input.published_at === "string" ? input.published_at : "";
   const isPublished = input.is_published === true;
+  const category =
+    typeof input.category === "string" &&
+    NEWS_CATEGORIES.includes(input.category as (typeof NEWS_CATEGORIES)[number])
+      ? input.category
+      : "";
+  const eventDate =
+    typeof input.event_date === "string" ? input.event_date.trim() : "";
+  const eventLocation =
+    typeof input.event_location === "string" ? input.event_location.trim() : "";
 
   if (
     !title ||
@@ -33,6 +52,8 @@ function parseNewsPayload(value: unknown): NewsPayload | Response {
     !summary ||
     summary.length > 600 ||
     body.length > 8000 ||
+    !category ||
+    eventLocation.length > 180 ||
     !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ||
     slug.length > 180
   ) {
@@ -43,6 +64,15 @@ function parseNewsPayload(value: unknown): NewsPayload | Response {
       },
       { status: 400 }
     );
+  }
+
+  if (
+    eventDate &&
+    (!/^\d{4}-\d{2}-\d{2}$/.test(eventDate) ||
+      Number.isNaN(new Date(`${eventDate}T00:00:00Z`).getTime()) ||
+      new Date(`${eventDate}T00:00:00Z`).toISOString().slice(0, 10) !== eventDate)
+  ) {
+    return Response.json({ error: "Provide a valid event date." }, { status: 400 });
   }
 
   const date = new Date(publishedAt);
@@ -88,6 +118,9 @@ function parseNewsPayload(value: unknown): NewsPayload | Response {
     image_url: normalizedImageUrl,
     published_at: date.toISOString(),
     is_published: isPublished,
+    category: category as NewsPayload["category"],
+    event_date: eventDate || null,
+    event_location: eventLocation || null,
   };
 }
 
@@ -101,6 +134,7 @@ export async function GET(request: Request) {
     .order("published_at", { ascending: false });
 
   if (error) {
+    console.error("Could not load admin news and events:", error);
     return Response.json(
       { error: "Could not load news and events from Supabase." },
       { status: 500 }
@@ -134,6 +168,7 @@ export async function POST(request: Request) {
     .single();
 
   if (error) {
+    console.error("Could not save admin news and events:", error);
     return Response.json(
       { error: "Could not save this news item. Check that its slug is unique." },
       { status: 500 }
@@ -159,6 +194,7 @@ export async function DELETE(request: Request) {
 
   const { error } = await access.client.from("news_events").delete().eq("id", id);
   if (error) {
+    console.error("Could not delete admin news and events:", error);
     return Response.json(
       { error: "Could not delete this news item." },
       { status: 500 }

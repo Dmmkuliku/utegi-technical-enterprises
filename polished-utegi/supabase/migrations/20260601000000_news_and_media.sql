@@ -53,7 +53,7 @@ values (
   'ICT Solutions Now Part of Our Services',
   'ict-solutions-now-part-of-our-services',
   'Our service offering includes network installation, computer repair and maintenance, software installation, web development, and ICT equipment supply.',
-  'UTEGI TECHNICAL ENTREPRISES (INTL) LTD provides ICT solutions alongside its logistics, engineering, and supply-chain services.',
+  'UTEGI TECHNICAL ENTERPRISES (INTL) LTD provides ICT solutions alongside its logistics, engineering, and supply-chain services.',
   now(),
   true
 )

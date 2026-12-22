@@ -26,7 +26,8 @@ import {
 export const metadata: Metadata = {
   title: "Who We Are | Profile, History, Values & Leadership",
   description:
-    "Founded in 1984 by Mr. Otieno O. Igogo and incorporated in 1987 in Dar es Salaam, Tanzania. Learn about UTEGI TECHNICAL ENTREPRISES (INTL) LTD, our values, services, and leadership.",
+    "Founded in 1984 by Mr. Otieno O. Igogo in Dar es Salaam, Tanzania. Learn about UTEGI TECHNICAL ENTERPRISES (INTL) LTD, our values, services, and leadership.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
@@ -60,7 +61,7 @@ export default function AboutPage() {
             <p className="text-[15px] sm:text-lg text-slate-300 leading-relaxed">
               <SiteContentText
                 contentKey="about.hero.intro"
-                fallback={`Founded by ${COMPANY_INFO.founder}, UTEGI TECHNICAL ENTREPRISES (INTL) LTD has served clients for over four decades. The company was incorporated on ${COMPANY_INFO.incorporationDate} (Cert. No. ${COMPANY_INFO.incorporationNumber}).`}
+                fallback={`Founded in ${COMPANY_INFO.establishedYear} by ${COMPANY_INFO.founder}, ${COMPANY_INFO.name} has served clients for over four decades. The company was incorporated on ${COMPANY_INFO.incorporationDate} (Cert. No. ${COMPANY_INFO.incorporationNumber}).`}
               />
             </p>
           </div>

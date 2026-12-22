@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   CheckCircle2,
@@ -20,6 +21,7 @@ import {
 } from "@/components/SiteContent";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { QuoteBanner } from "@/components/QuoteBanner";
+import { NewsHighlights } from "@/components/NewsHighlights";
 import {
   FadeIn,
   StaggerContainer,
@@ -100,7 +102,7 @@ export default function HomePage() {
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               <Link
-                href="/contact#quote"
+                href="/get-a-quote#quote"
                 className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-brand-orange px-7 text-base font-semibold text-white shadow-lg shadow-brand-orange/30 hover:bg-brand-orange-dark hover:-translate-y-0.5 transition-all"
               >
                 {tHero.ctaQuote}
@@ -229,6 +231,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <NewsHighlights />
+
       {/* 4. TRUSTED CLIENTS & CTA */}
       <section className="bg-white dark:bg-[#061024] py-16 sm:py-20 transition-colors">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -270,11 +274,12 @@ export default function HomePage() {
                     title={name}
                     className={`flex h-20 w-40 sm:h-24 sm:w-48 shrink-0 items-center justify-center rounded-2xl ${bgClass} p-3.5 ring-1 ring-slate-200/80 dark:ring-white/15 shadow-sm hover:ring-brand-orange/50 hover:shadow-md transition-all`}
                   >
-                    <img
+                    <Image
                       src={logo}
                       alt={name}
+                      width={192}
+                      height={64}
                       loading="lazy"
-                      decoding="async"
                       className="max-h-14 sm:max-h-16 max-w-full w-auto object-contain"
                     />
                   </div>

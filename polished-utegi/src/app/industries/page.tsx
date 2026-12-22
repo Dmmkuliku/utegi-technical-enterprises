@@ -10,7 +10,8 @@ import { FadeIn } from "@/components/MotionPrimitives";
 export const metadata: Metadata = {
   title: "Industries | Healthcare, Consumer Goods, Aviation, Government & Textile",
   description:
-    "Industries and clients served by UTEGI TECHNICAL ENTREPRISES (INTL) LTD in Tanzania and across East & Central Africa.",
+    "Industries and clients served by UTEGI TECHNICAL ENTERPRISES (INTL) LTD in Tanzania and across East & Central Africa.",
+  alternates: { canonical: "/industries" },
 };
 
 export default function IndustriesPage() {
@@ -98,7 +99,7 @@ export default function IndustriesPage() {
 
                 <div className="pt-1">
                   <Link
-                    href="/contact#quote"
+                    href="/get-a-quote#quote"
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-orange hover:underline"
                   >
                     Inquire About {industry.name} Logistics

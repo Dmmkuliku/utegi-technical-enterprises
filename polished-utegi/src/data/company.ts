@@ -44,8 +44,8 @@ export interface TeamMember {
 }
 
 export const COMPANY_INFO = {
-  name: "UTEGI TECHNICAL ENTREPRISES (INTL) LTD",
-  shortName: "UTEGI TECHNICAL ENTREPRISES (INTL) LTD",
+  name: "UTEGI TECHNICAL ENTERPRISES (INTL) LTD",
+  shortName: "UTEGI TECHNICAL ENTERPRISES (INTL) LTD",
   tagline: "Engineers, Clearing & Forwarding Agents, Import & Export",
   founder: "Mr. Otieno O. Igogo",
   establishedYear: 1984,
@@ -234,7 +234,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "ict-solutions",
-    title: "ICT Solutions Service",
+    title: "ICT Solutions",
     shortTitle: "ICT Solutions",
     tagline: "Practical ICT Services for Business",
     summary:
@@ -273,7 +273,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     iconName: "Layers",
     image:
-      "https://images.unsplash.com/photo-1581093458791-9d42e3c9f4f4?auto=format&fit=crop&w=760&q=75&fm=webp",
+      "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=760&q=75&fm=webp",
   },
   {
     slug: "contract-warehousing",
@@ -531,7 +531,7 @@ export const LEADERSHIP_TEAM: TeamMember[] = [
     name: "Mr. Otieno O. Igogo",
     role: "Chairman & CEO",
     credentials: "MBA in Logistics • Immediate Past President, TAFFA (10 Years)",
-    bio: "Mr. Otieno O. Igogo is the founder Director of UTEGI TECHNICAL ENTREPRISES (INTL) LTD. He has vast experience in the logistics business and a successful background in the private sector, which has helped shape the vision of the firm. He holds a Master of Business Administration (MBA) Degree in Logistics, serves as Advisor to Regional Trading Blocs (EAC, SADC & COMESA), and is the immediate past President of the Tanzania Freight Forwarders Association (TAFFA), where he served for two consecutive terms totalling 10 years.",
+    bio: "Mr. Otieno O. Igogo is the founder Director of UTEGI TECHNICAL ENTERPRISES (INTL) LTD. He has vast experience in the logistics business and a successful background in the private sector, which has helped shape the vision of the firm. He holds a Master of Business Administration (MBA) Degree in Logistics, serves as Advisor to Regional Trading Blocs (EAC, SADC & COMESA), and is the immediate past President of the Tanzania Freight Forwarders Association (TAFFA), where he served for two consecutive terms totalling 10 years.",
     specialties: [
       "Customs Consultancy",
       "Conflict Management",
@@ -608,9 +608,9 @@ export const HISTORY_MILESTONES = [
   },
   {
     year: "International",
-    title: "Evolution to UTEGI TECHNICAL ENTREPRISES (INTL) LTD",
+    title: "Evolution to UTEGI TECHNICAL ENTERPRISES (INTL) LTD",
     description:
-      "Originally operating in Tanzania as Utegi Technical Enterprises(T) Ltd, the company expanded its reach beyond national borders and adopted the name UTEGI TECHNICAL ENTREPRISES (INTL) LTD to reflect its international operations.",
+      "Originally operating in Tanzania as Utegi Technical Enterprises (T) Ltd, the company expanded its reach beyond national borders and adopted the name UTEGI TECHNICAL ENTERPRISES (INTL) LTD to reflect its international operations.",
   },
   {
     year: "Today",

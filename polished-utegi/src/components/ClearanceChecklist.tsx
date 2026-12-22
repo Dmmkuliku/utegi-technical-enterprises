@@ -217,7 +217,7 @@ export function ClearanceChecklist() {
 
               <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.98 }}>
                 <Link
-                  href="/contact?service=customs-brokerage#quote"
+                  href="/get-a-quote?service=customs-brokerage#quote"
                   className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-white text-navy-900 text-[15px] font-semibold hover:bg-slate-100 transition-colors"
                 >
                   {t.startBtn}

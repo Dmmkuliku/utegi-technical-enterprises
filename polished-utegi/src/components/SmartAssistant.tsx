@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   Phone,
   X,
@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company";
 import { SeasonalMascot } from "@/components/SeasonalMascot";
+import { useSiteContentValue } from "@/components/SiteContent";
 
 interface ChatMessage {
   role: "assistant" | "user";
@@ -28,6 +29,11 @@ const QUICK_QUESTIONS = [
 ];
 
 export function SmartAssistant() {
+  const reduceMotion = useReducedMotion();
+  const callPhone = useSiteContentValue(
+    "contact.cell",
+    COMPANY_INFO.contact.cell
+  ).replace(/[^\d+]/g, "");
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isSending, setIsSending] = useState(false);
@@ -37,6 +43,12 @@ export function SmartAssistant() {
       text: "Hello! How can I help with your shipment, our services, or reaching the right team?",
     },
   ]);
+
+  useEffect(() => {
+    const openAssistant = () => setOpen(true);
+    window.addEventListener("utegi-open-assistant", openAssistant);
+    return () => window.removeEventListener("utegi-open-assistant", openAssistant);
+  }, []);
 
   const ask = async (question: string) => {
     const trimmed = question.trim();
@@ -94,10 +106,10 @@ export function SmartAssistant() {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: 18, scale: 0.95 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.95 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: 16, scale: 0.95 }}
+            transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="w-[calc(100vw-2.5rem)] max-w-sm overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-900/15 flex flex-col"
           >
             {/* Header */}
@@ -160,7 +172,7 @@ export function SmartAssistant() {
               ))}
               {isSending && (
                 <p className="text-xs text-slate-500" role="status">
-                  One moment—I'm checking that for you…
+                  One moment—I&apos;m checking that for you…
                 </p>
               )}
             </div>
@@ -213,17 +225,17 @@ export function SmartAssistant() {
       {/* Floating Buttons */}
       <div className="flex items-center gap-2.5">
         <motion.a
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.94 }}
-          href={`tel:${COMPANY_INFO.contact.cellRaw}`}
+          whileHover={reduceMotion ? undefined : { scale: 1.08 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.94 }}
+          href={`tel:${callPhone}`}
           aria-label="Call Utegi 24/7 Operations"
           className="flex h-12 w-12 items-center justify-center rounded-full bg-navy-900 text-white shadow-lg ring-1 ring-white/15 hover:bg-navy-800 transition-colors"
         >
           <Phone className="h-5 w-5" />
         </motion.a>
         <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.96 }}
+          whileHover={reduceMotion ? undefined : { scale: 1.05 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.96 }}
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}

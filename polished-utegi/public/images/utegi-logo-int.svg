@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="1200" height="200" role="img" aria-label="UTEGI TECHNICAL ENTREPRISES (INTL) LTD - Engineers, Clearing &amp; Forwarding Agents, Import &amp; Export">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="1200" height="200" role="img" aria-label="UTEGI TECHNICAL ENTERPRISES (INTL) LTD - Engineers, Clearing &amp; Forwarding Agents, Import &amp; Export">
   <defs>
     <!-- Clip for top globe half -->
     <clipPath id="top-globe-clip">
@@ -30,7 +30,7 @@
     font-weight="700"
     text-anchor="middle"
     letter-spacing="0.4"
-  >UTEGI TECHNICAL ENTREPRISES (INTL) LTD</text>
+  >UTEGI TECHNICAL ENTERPRISES (INTL) LTD</text>
 
   <!-- Tagline underneath bar (crisp vector bold-italic text) -->
   <text
