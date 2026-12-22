@@ -1,0 +1,28 @@
+"use client";
+
+import React from "react";
+import { useSiteContentValue } from "@/components/SiteContent";
+
+interface LogoProps {
+  variant?: "light" | "dark";
+  className?: string;
+}
+
+export function Logo({ variant = "dark", className = "" }: LogoProps) {
+  const isLight = variant === "light";
+  const logo = useSiteContentValue("brand.logo", "/images/utegi-logo-int.svg");
+
+  return (
+    <div
+      className={`inline-flex items-center ${
+        isLight ? "rounded-xl bg-white px-3 py-2 shadow-sm" : ""
+      } ${className}`}
+    >
+      <img
+        src={logo}
+        alt="UTEGI TECHNICAL ENTREPRISES (INTL) LTD, Engineers, Clearing & Forwarding Agents, Import & Export"
+        className="h-11 sm:h-12 w-auto object-contain"
+      />
+    </div>
+  );
+}
